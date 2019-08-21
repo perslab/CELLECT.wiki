@@ -2,7 +2,7 @@ We here describe relevant information about parameters, input and output formats
 
 ## Input and outputs
 
-The config file is divided up into two categories:
+The config file (`config-ldsc.yml`) is divided up into two categories:
 
 * RUN-SPECIFIC: These variables can change from run-to-run and affect how CELLECT processes its input data.
 * CONSTANTS: These variables include things like paths to CELLECT data and libraries that generally do not need to be changed. 
@@ -29,7 +29,8 @@ This is a path to a directory where you would like your output to be saved. Idea
 
 ## Notes on the regression and workflow
 
-Running LDSC with cell-type annotations follows three steps: 
+The CELLECT-LDSC workflow consists of the following three steps: 
+
 1. generation of annotation files
 2. computation of annotation LD scores
 3. fitting the regression (i.e. estimating annotation model coefficients). 
