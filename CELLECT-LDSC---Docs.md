@@ -2,6 +2,11 @@ We here describe relevant information about parameters, input and output formats
 
 ## Input and outputs
 
+The config file is divided up into two categories:
+
+* RUN-SPECIFIC: These variables can change from run-to-run and affect how CELLECT processes its input data.
+* CONSTANTS: These variables include things like paths to CELLECT data and libraries that generally do not need to be changed. 
+
 ### `SPECIFICITY_INPUT`: Expression specificity
 
 This is one or several matrices containing genes in the index/first column and annotations in the subsequent columns. The gene names must be in **Ensembl human** format. The specificity values in should be between **0 and 1** if using CELLECT-LDSC to estimate cell-type annotation heritability.
