@@ -1,2 +1,2 @@
-Welcome to the CELLECT wiki!
-This is the main repository for CELLECT documentation.
+# Welcome to the CELLECT wiki!
+Use the panel on the right-hand side of the page to navigate the wiki.
