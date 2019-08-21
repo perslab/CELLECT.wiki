@@ -27,9 +27,18 @@ This must be one of several already munged (using the `munge-sumstats.py` script
 
 This is a path to a directory where you would like your output to be saved. Ideally, use a path to a fast storage drive to speed up computation. **2-3 GBs of space are usually needed** for each Specificity Input but additional GWAS summary stats will not take up much more storage.
 
-## Notes on the regression
+## Notes on the regression and workflow
 
-For the cell-type prioritization analysis, CELLECT-LDSC uses S-LDSC to jointly fit a regression model the following annotations: (i) the cell-type annotation; (ii) all genes annotation (iii) the [baseline model v1.1](https://data.broadinstitute.org/alkesgroup/LDSCORE/readme_baseline_versions). For cell-type conditional analysis CELLECT adds (iv) the cell-type annotation conditioned on, when fitting the model. For details see Timshel (2019, bioRxiv) [TODO: insert link to bioRxiv preprint].
+Running LDSC with cell-type annotations follows three steps: 
+1. generation of annotation files
+2. computation of annotation LD scores
+3. fitting the regression (i.e. estimating annotation model coefficients). 
 
-The 'all genes' annotation is generated automatically for each dataset from the list of genes in the `SPECIFICITY_INPUT` file.
+**Generation of annotation files**: We create annotations for each cell-type by assigning genes’ ESμ values to genetic variants utilizing a 100 kilobase (kb) window (as the default setting) of the genes’ transcribed regions. When a variant overlaps with multiple genes within the window, CELLECT assigns the maximum ESμ value. CELLECT results are generally robust to changes in window size.
 
+**Computation of annotation LD scores**: CELLECT computes LD Scores for HapMap3 SNPs for each annotation using the recommended settings from the LDSC authors.
+
+**Fitting the regression**: For the cell-type prioritization analysis, CELLECT-LDSC uses S-LDSC to jointly fit a regression model the following annotations: (i) the cell-type annotation; (ii) all genes annotation (iii) the [baseline model v1.1](https://data.broadinstitute.org/alkesgroup/LDSCORE/readme_baseline_versions). For cell-type conditional analysis CELLECT adds (iv) the cell-type annotation conditioned on, when fitting the model. The regression is restricted to analyzing HapMap3 SNPs, excluding SNPs the major histocompatibility complex region (chr6:25Mb-34Mb).  The 'all genes' annotation is generated automatically for each dataset from the list of genes in the `SPECIFICITY_INPUT` file.
+
+
+For addtional method details see Timshel (2019, bioRxiv) [TODO: insert link to bioRxiv preprint].
