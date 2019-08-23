@@ -9,10 +9,10 @@ The config file (`config-ldsc.yml`) is divided up into two categories:
 
 ### `SPECIFICITY_INPUT`: Expression specificity
 
-- tabular file (csv delimiter) 
-- genes in the index/first column and cell-type annotations in the subsequent columns
+- tabular file (csv delimiter). Genes in the first column and cell-type annotations in the subsequent columns
 - cell-type annotation header names must not contain special characters, spaces or double underscores
 - gene names must be in **Ensembl human** format.
+- gene column header name (i.e. first column) can be named anything.
 
 | **gene** 			  | **Bladder.bladder_cell**  | ... | **Trachea.mesenchymal_cell** |
 |---------------------|---------------------------|-----|------------------------------|
