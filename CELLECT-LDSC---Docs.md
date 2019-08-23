@@ -9,7 +9,7 @@ The config file (`config-ldsc.yml`) is divided up into two categories:
 
 ### `SPECIFICITY_INPUT`: Expression specificity
 
-This is one or several matrices containing genes in the index/first column and annotations in the subsequent columns. The gene names must be in **Ensembl human** format. The specificity values in should be between **0 and 1** if using CELLECT-LDSC to estimate cell-type annotation heritability.
+csv file containing genes in the index/first column and annotations in the subsequent columns. The gene names must be in **Ensembl human** format. 
 
 | **gene** 			  | **Bladder.bladder_cell**  | ... | **Trachea.mesenchymal_cell** |
 |---------------------|---------------------------|-----|------------------------------|
@@ -17,10 +17,11 @@ This is one or several matrices containing genes in the index/first column and a
 | ...                 | ...                       | ... | ...                          |
 | **ENSG00000101440** | 0.21                      | ... | 0.89                         |
 
+NB: The specificity values should be between **0 and 1** if using CELLECT-LDSC to estimate cell-type annotation heritability.
 
 ### `GWAS_SUMSTATS`: GWAS summary statistics
 
-This must be one of several already munged (using the `munge-sumstats.py` script found in LD score regression) summary statistics for a given trait.
+Munged summary statistics for a given trait. See the CELLECT-LDSC tutorial for an example of munging summary statistics.
 
 
 ## Output
@@ -29,14 +30,38 @@ This must be one of several already munged (using the `munge-sumstats.py` script
 
 This is a path to a directory where you would like your output to be saved. Ideally, use a path to a fast storage drive to speed up computation. **0.5-3 GBs of space are usually needed** for each specificity input but additional GWAS summary stats will not take up much more storage.
 
+### Output files
+
+The workflow generates the following output file structure:
+
 ```
-out/
-pre-computation/
+<BASE_OUTPUT_DIR>
+├── results
+|   |── prioritization.csv
+|   |── conditional.csv
+|   └── heritability.csv
+├── out
+│   |── prioritization
+|   |   |── <specificity_input_id>-__<gwas_id>.cell_type_results.txt
+|   |   └──....
+│   ├── conditional
+|   |   |── <specificity_input_id>-__<gwas_id>__CONDITIONAL__<conditional_celltype_annotation>.cell_type_results.txt
+|   |   └──....
+|   └── heritability
+|       |── <specificity_input_id>-__<gwas_id>__<celltype_annotation>.results.txt
+|       └──....
+└── pre-computation
+    └── ....
 ```
 
-The full output directory might look something like this:
+Note that the generated output directories/files are dependent on what mode you run the workflow (e.g. prioritization, conditional or heritability). The `BASE_OUTPUT_DIR/results` contains combined result files across all specificity inputs and GWAS traits analyzed. These files are the most convenient to use for downstream analysis.
+
+
+The full output directory for running prioritization mode only might look something like this:
 ```
-CELLECT-LDSC
+<BASE_OUTPUT_DIR>
+├── results
+|   └──  prioritization.csv
 ├── out
 │   └── prioritization
 │       ├── mousebrain-test__BMI_Yengo2018.cell_type_results.tmp.txt
@@ -79,7 +104,7 @@ CELLECT-LDSC
     ├── mousebrain-test.ldcts.txt
     └── multi_genesets
         ├── all_genes.multi_geneset.mousebrain-test.txt
-        ├── multi_geneset.mousebrain-test.txt
+        └── multi_geneset.mousebrain-test.txt
 
 ```
 
