@@ -25,7 +25,7 @@ python ldsc/mtag_munge.py \
 ```
 
 
-### Create conda environment for munging
+### Step 0: Create conda environment for munging
 
 Change to the CELLECT git repository root, e.g.:
 ```
@@ -39,13 +39,14 @@ conda env create -f ldsc/environment_munge.yml # creates 'ldsc_munge' environmen
 conda activate ldsc_munge
 ```
 
-### Download GWAS 
+### Step 1: Download and munge GWAS 
+
+Download GWAS summary stats. Here we download the BMI GWAS from [Yengo (HMG, 2018)](https://academic.oup.com/hmg/article/27/20/3641/5067845) and Educational Attainment GWAS from [Lee (Nat. Gen., 2018)](https://www.nature.com/articles/s41588-018-0147-3).
+
 ```bash
 wget https://portals.broadinstitute.org/collaboration/giant/images/c/c8/Meta-analysis_Locke_et_al%2BUKBiobank_2018_UPDATED.txt.gz -P example/
 wget https://www.dropbox.com/s/ho58e9jmytmpaf8/GWAS_EA_excl23andMe.txt -P example/
 ```
-
-### Munge GWAS 
 
 Munge the GWAS data. We suggest using the script ldsc/mtag_munge.py for munging:
 
@@ -77,11 +78,17 @@ python ldsc/mtag_munge.py \
 --out example/BMI_Yengo2018
 ```
 
-Running this command should take 5-15 minutes depending on the available number of cores on your system.
-
-## Step 1: Download and process GWAS data
-
 ## Step 2: Run CELLECT-LDSC
 
+Now we will run the workflow. This requires having the snakemake library available, so you should activate an environment with snakemake installed: `conda activate <env_with_snakemake>`. 
+
+```
+snakemake --use-conda -j -s cellect-ldsc.snakefile --configfile example/config-ldsc_example.yml
+```
+
+The `example/cellect-ldsc_example.yml` config file is preconfigured to analyze a subset of chromosomes, making the runtime faster. Running this command should take 5-15 minutes depending on the available number of cores on your system. If this is the first time 
 
 ## Output files
+
+This example will by default output files to `~/CELLECT-LDSC`.
+
