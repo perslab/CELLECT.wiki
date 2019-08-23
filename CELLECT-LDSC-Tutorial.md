@@ -6,7 +6,6 @@ This example will run CELLECT on two GWAS summary stats and two small expression
 wget https://portals.broadinstitute.org/collaboration/giant/images/c/c8/Meta-analysis_Locke_et_al%2BUKBiobank_2018_UPDATED.txt.gz -P example/
 wget https://www.dropbox.com/s/ho58e9jmytmpaf8/GWAS_EA_excl23andMe.txt -P example/
 
-
 conda env create -f ldsc/environment_munge.yml
 conda activate ldsc_munge
 
@@ -22,6 +21,10 @@ python ldsc/mtag_munge.py \
 --a2 Other_Allele \
 --merge-alleles data/ldsc/w_hm3.snplist \
 --out example/BMI_Yengo2018
+
+conda activate <env_with_snakemake>
+
+snakemake --use-conda -j -s cellect-ldsc.snakefile
 ```
 
 
@@ -80,15 +83,15 @@ python ldsc/mtag_munge.py \
 
 ## Step 2: Run CELLECT-LDSC
 
-Now we will run the workflow. This requires having the snakemake library available, so you should activate an environment with snakemake installed: `conda activate <env_with_snakemake>`. 
+Now we will run the workflow. This requires having the snakemake library available, so you should activate an environment with snakemake installed: `conda activate <env_with_snakemake>`. You can also open the `config-ldsc.yml` and edit the `BASE_OUTPUT_DIR` to specify the output directory.
 
 ```
-snakemake --use-conda -j -s cellect-ldsc.snakefile --configfile example/config-ldsc_example.yml
+snakemake --use-conda -j -s cellect-ldsc.snakefile
 ```
 
-The `example/cellect-ldsc_example.yml` config file is preconfigured to analyze a subset of chromosomes, making the runtime faster. Running this command should take 5-15 minutes depending on the available number of cores on your system. If this is the first time 
+Running this command should take 5-15 minutes depending on the available number of cores on your system. If this is the first time running the workflow, the conda environments will install before the workflow runs.
 
 ## Output files
 
-This example will by default output files to `~/CELLECT-LDSC`.
+See [CELLECT LDSC Docs](https://github.com/perslab/CELLECT/wiki/CELLECT-LDSC-Docs) for description for the output files.
 
