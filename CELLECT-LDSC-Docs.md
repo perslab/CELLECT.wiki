@@ -2,10 +2,10 @@ We here describe relevant information about parameters, input and output formats
 
 ## Table of contents
 
-- [Input](##input): config file settings.
-- [Output](##output): config file settings.
-- [Technical notes](##Technical notes on the workflow, regression and resource usage): Technical notes on the workflow, regression and resource usage
-- [Runtime](##Runtime)
+- [Input](#input): config file settings.
+- [Output](#output): config file settings.
+- [Technical notes](#technical-notes-on-the-workflow-regression-and-resource-usage): Technical notes on the workflow, regression and resource usage
+- [Runtime](#runtime)
 
 
 ## Input
@@ -44,7 +44,7 @@ Munged summary statistics for a given trait. See the CELLECT-LDSC tutorial for a
 The `WINDOW_DEFINITION` parameters are used for mapping gene specificity values to SNPs.
 
 - `WINDOW_SIZE_KB` (default): genes’ specificity values are assigned to SNPs utilizing a `WINDOW_SIZE_KB` kilobase (kb) windows of the genes’ transcribed regions.
-- WINDOW_LD_BASED: genes’ specificity values are assigned to SNPs utilizing a LD-based loci (`r=0.5`).
+- `WINDOW_LD_BASED`: genes’ specificity values are assigned to SNPs utilizing a LD-based loci (`r=0.5`).
 For both window definitions, if a SNP overlaps with multiple genes within the window/loci, CELLECT assigns the maximum specificity value. CELLECT results are generally robust to changes in window definition and size.
 
 
