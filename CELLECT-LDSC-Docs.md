@@ -1,5 +1,13 @@
 We here describe relevant information about parameters, input and output formats for CELLECT-LDSC.
 
+## Table of contents
+
+- [Input](##input): config file settings.
+- [Output](##output): config file settings.
+- [Technical notes](##Technical notes on the workflow, regression and resource usage): Technical notes on the workflow, regression and resource usage
+- [Runtime](##runtime)
+
+
 ## Input
 
 Here we describe selected parameters in the config file (`config-ldsc.yml`).
