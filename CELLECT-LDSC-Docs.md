@@ -4,8 +4,8 @@ We here describe relevant information about parameters, input and output formats
 
 - [Input](#input): config file settings.
 - [Output](#output): config file settings.
-- [Technical notes](#technical-notes-on-the-workflow-regression-and-resource-usage): Technical notes on the workflow, regression and resource usage
-- [Runtime](#runtime)
+- [Technical notes](#technical-notes-on-the-workflow-regression-and-resource-usage): Technical notes on the workflow, regression and resource usage.
+- [Runtime](#runtime): runtime estimation.
 
 
 ## Input
@@ -15,10 +15,10 @@ Here we describe selected parameters in the config file (`config-ldsc.yml`).
 ### `ANALYSIS_TYPE`
 This parameter determines which analysis types will be run. You can run multiple analysis types in the same workflow.
 
-- `prioritization`: Performs cell-type prioritization on all cell-types in the specificity input.
-- `conditional`: Performs cell-type prioritization on all cell-types in the specificity input _conditioned_ on each cell-type listed in the `CONDITIONAL_INPUT` argument (see config file for details).
-- `heritability`: Estimate the heritability of cell-types listed in the `HERITABILITY_INPUT` argument (see config file for details). Note that your specificity values should be constrained to  **0-1** for this estimation to be valid. (Specificity input generated from CELLEX is constrained to 0-1.)
-- `heritability_intervals`: Estimate the '_interval_ heritability' of the cell-types listed in the `HERITABILITY_INPUT`. The heritability is estimated for five equally spaced intervals of the cell-type specificity values: (0-0.2], (0.2-0.4], (0.4-0.6], (0.6-0.8], (0.8-1], as well as the interval including zero values only ([0-0]). Again, specificity values must be constrained to 0-1.
+- **`prioritization`**: Performs cell-type prioritization on all cell-types in the specificity input.
+- **`conditional`**: Performs cell-type prioritization on all cell-types in the specificity input _conditioned_ on each cell-type listed in the `CONDITIONAL_INPUT` argument (see config file for details).
+- **`heritability`**: Estimate the heritability of cell-types listed in the `HERITABILITY_INPUT` argument (see config file for details). Note that your specificity values should be constrained to  **0-1** for this estimation to be valid. (Specificity input generated from CELLEX is constrained to 0-1.)
+- **`heritability_intervals`**: Estimate the '_interval_ heritability' of the cell-types listed in the `HERITABILITY_INPUT`. The heritability is estimated for five equally spaced intervals of the cell-type specificity values: (0-0.2], (0.2-0.4], (0.4-0.6], (0.6-0.8], (0.8-1], as well as the interval including zero values only ([0-0]). Again, specificity values must be constrained to 0-1.
 
 ### `SPECIFICITY_INPUT`
 Path to the expression specificity input matrix containing the cell-types to analyze. We recommend using [CELLEX](https://github.com/perslab/CELLEX) to generate the specificity input matrix.
@@ -43,8 +43,8 @@ Munged summary statistics for a given trait. See the CELLECT-LDSC tutorial for a
 ### `WINDOW_DEFINITION`
 The `WINDOW_DEFINITION` parameters are used for mapping gene specificity values to SNPs.
 
-- `WINDOW_SIZE_KB` (default): genes’ specificity values are assigned to SNPs utilizing a `WINDOW_SIZE_KB` kilobase (kb) windows of the genes’ transcribed regions.
-- `WINDOW_LD_BASED`: genes’ specificity values are assigned to SNPs utilizing a LD-based loci (`r=0.5`).
+- **`WINDOW_SIZE_KB`** (default): genes’ specificity values are assigned to SNPs utilizing a `WINDOW_SIZE_KB` kilobase (kb) windows of the genes’ transcribed regions.
+- **`WINDOW_LD_BASED`**: genes’ specificity values are assigned to SNPs utilizing a LD-based loci (`r=0.5`).
 For both window definitions, if a SNP overlaps with multiple genes within the window/loci, CELLECT assigns the maximum specificity value. CELLECT results are generally robust to changes in window definition and size.
 
 
@@ -82,16 +82,16 @@ The workflow generates the following output file structure:
 Note that the generated output directories/files are dependent on what mode you run the workflow (e.g. prioritization, conditional or heritability). The `BASE_OUTPUT_DIR/results` contains combined result files across all specificity inputs and GWAS traits analyzed. These files are the most convenient to use for downstream analysis.
 
 
-### `prioritization.csv`
+#### `prioritization.csv`
 **TODO: insert example and describe headers**
 
-### `conditional.csv`
+#### `conditional.csv`
 **TODO: insert example and describe headers**
 
-### `heritability.csv`
+#### `heritability.csv`
 **TODO PT: insert example and describe headers**
 
-### `heritability_intervals.csv`
+#### `heritability_intervals.csv`
 **TODO PT: insert example and describe headers**
 
 ## Technical notes on the workflow, regression and resource usage
