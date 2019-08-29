@@ -5,7 +5,7 @@ We here describe relevant information about parameters, input and output formats
 - [Input](##input): config file settings.
 - [Output](##output): config file settings.
 - [Technical notes](##Technical notes on the workflow, regression and resource usage): Technical notes on the workflow, regression and resource usage
-- [Runtime](##runtime)
+- [Runtime](##Runtime)
 
 
 ## Input
