@@ -4,10 +4,13 @@ We here describe relevant information about parameters, input and output formats
 
 The config file (`config-ldsc.yml`) is divided up into two categories:
 
-* RUN-SPECIFIC: These variables can change from run-to-run and affect how CELLECT processes its input data.
-* CONSTANTS: These variables include things like paths to CELLECT data and libraries that generally do not need to be changed. 
+### `ANALYSIS_TYPE`
+Analysis type to run XXX.
 
-### `SPECIFICITY_INPUT`: Expression specificity
+**TODO**
+
+### `SPECIFICITY_INPUT`
+Expression specificity input.
 
 - tabular file (csv delimiter). Genes in the first column and cell-type annotations in the subsequent columns
 - cell-type annotation header names must not contain special characters, spaces or double underscores
@@ -26,6 +29,14 @@ NB: The specificity values should be between **0 and 1** if using CELLECT-LDSC t
 
 Munged summary statistics for a given trait. See the CELLECT-LDSC tutorial for an example of munging summary statistics.
 
+### `WINDOW_DEFINITION`
+
+**TODO**
+
+- `WINDOW_SIZE_KB` (default): CELLECT creates annotations for each cell-type by assigning genes’ specificity values to genetic variants utilizing a `WINDOW_SIZE_KB` kilobase (kb) windows of the genes’ transcribed regions.
+- WINDOW_LD_BASED: CELLECT creates annotations for each cell-type by assigning genetic variants genes’ specificity values to  utilizing a
+For both window definitions, if a variant overlaps with multiple genes within the window, CELLECT assigns the maximum specificity value. CELLECT results are generally robust to changes in window definition and size.
+
 
 ## Output
 
@@ -42,7 +53,8 @@ The workflow generates the following output file structure:
 ├── results
 |   |── prioritization.csv
 |   |── conditional.csv
-|   └── heritability.csv
+|   |── heritability.csv
+|   └── heritability_intervals.csv
 ├── out
 │   |── prioritization
 |   |   |── <specificity_input_id>-__<gwas_id>.cell_type_results.txt
@@ -111,7 +123,7 @@ The full output directory for running prioritization mode only might look someth
 
 ```
 
-## Notes on the workflow and regression
+## Technical notes on the workflow, regression and resource usage
 
 The CELLECT-LDSC workflow consists of the following three steps: 
 
@@ -119,7 +131,8 @@ The CELLECT-LDSC workflow consists of the following three steps:
 2. computation of cell-type annotation LD scores
 3. prioritizing cell-type annotations (i.e. fitting the regression)
 
-**Generation of annotation files**: We create annotations for each cell-type by assigning genes’ ESμ values to genetic variants utilizing a 100 kilobase (kb) window (as the default setting) of the genes’ transcribed regions. When a variant overlaps with multiple genes within the window, CELLECT assigns the maximum ESμ value. CELLECT results are generally robust to changes in window size.
+**Generation of annotation files**: We create annotations (`.annot.gz` files) for each cell-type by assigning genes’ specificity values to genetic variants utilizing the `WINDOW_DEFINITION` of the genes’ transcribed regions. See above section on the `WINDOW_DEFINITION` parameter for details.
+
 
 _Resource notes_: this may use considerable memory if analyzing many annotations. The step uses ~3-6 MB RAM per annotation per parallel process. So if analyzing 250 cell-type annotations and setting `-j 22`, you need approx 33 GB (`250 * 22 * 6 MB`) free RAM. The step is also I/O intensive because pybedtools will write many temporary files during annotation generation (Bedtools operations).
 
@@ -131,7 +144,19 @@ _Resource notes_: This step takes up the majority of the computation time. This 
 
 _Resource notes_: CPU intensive step. The computation time scales linearly with: the number of GWAS traits and total number of cell-type annotations analyzed.
 
-**Summary of resource usage**: Computation of LD scores takes the longest time, but only needs to be done once per specificity input. The computational time for prioritizing cell-types depends only on the number of GWAS and cell-type annotations analyzed.
 
+## Runtime
+
+**TODO IMPROVE**
+
+* Computation of LD scores takes the longest time but only needs to be done once per specificity input. 
+* The computational time for `analysis_type=prioritization` or `analysis_type=conditional` generally scales linearly with the number of GWAS traits and cell-type annotations analyzed.
+* If using LD-based windows instead of the default kb-defined windows the runtime may double or triple.
+* Building the snakemake workflow DAG can take a long time if you are analyzing many cell-type annotations (and/or GWAS). You can be speed-up the DAG building step if disabling `analysis_type=heritability`.
+
+Runtime examples:
+* `analysis_type=prioritization`: 3 specificity inputs (~450 annotations total) takes ~ 2 hours using 80 parallel jobs
+* `analysis_type=prioritization`: 1 specificity inputs (~100 annotations total) takes ~ **XXX hours** using 80 parallel jobs
+* `analysis_type=heritability`: 1 specificity inputs (~10 annotations total) takes ~ **XXX hours** using 80 parallel jobs
 
 
