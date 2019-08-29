@@ -1,8 +1,10 @@
-This example will run CELLECT on two GWAS summary stats and two small expression specificity inputs.
+This tutorial will take you through running CELLECT-LDSC on two GWAS summary stats and two example expression specificity inputs. At the end of the tutorial, we show you how to generate your own expression specificity inputs using CELLEX.
 
 ### Tl;dr
 
 ```bash
+cd ~/CELLECT
+# ---------------------- STEP 1: prep GWAS data ----------------- #
 wget https://portals.broadinstitute.org/collaboration/giant/images/c/c8/Meta-analysis_Locke_et_al%2BUKBiobank_2018_UPDATED.txt.gz -P example/
 wget https://www.dropbox.com/s/ho58e9jmytmpaf8/GWAS_EA_excl23andMe.txt -P example/
 
@@ -22,9 +24,10 @@ python ldsc/mtag_munge.py \
 --merge-alleles data/ldsc/w_hm3.snplist \
 --out example/BMI_Yengo2018
 
+# ---------------------- STEP 2: run CELLECT-LDSC ----------------- #
 conda activate <env_with_snakemake>
 
-snakemake --use-conda -j -s cellect-ldsc.snakefile
+snakemake --use-conda -j -s cellect-ldsc.snakefile --configfile example/config-ldsc_example.yml
 ```
 
 
@@ -51,7 +54,7 @@ wget https://portals.broadinstitute.org/collaboration/giant/images/c/c8/Meta-ana
 wget https://www.dropbox.com/s/ho58e9jmytmpaf8/GWAS_EA_excl23andMe.txt -P example/
 ```
 
-Munge the GWAS data. We suggest using the script ldsc/mtag_munge.py for munging:
+Munge the GWAS data. This step ensures that 1) the GWAS summary stats are correctly formatted; 2) we only analyze HapMap3 SNPs. We suggest using the script `ldsc/mtag_munge.py` for munging:
 
 ```bash
 python ldsc/mtag_munge.py \
@@ -61,7 +64,7 @@ python ldsc/mtag_munge.py \
 --out example/EA3_Lee2018
 ```
 
-you will essentially get the same results if using **munge_sumstats.py** (just using `--N` instead of `--n-value` argument):
+you will essentially get the same results if using `ldsc/munge_sumstats.py` (just using `--N` instead of `--n-value` argument):
 
 ```bash
 python ldsc/munge_sumstats.py \
@@ -83,15 +86,27 @@ python ldsc/mtag_munge.py \
 
 ## Step 2: Run CELLECT-LDSC
 
-Now we will run the workflow. This requires having the snakemake library available, so you should activate an environment with snakemake installed: `conda activate <env_with_snakemake>`. You can also open the `config-ldsc.yml` and edit the `BASE_OUTPUT_DIR` to specify the output directory.
+Now we will run the workflow. Remember, running CELLECT-LDSC requires having the snakemake library available (e.g. activate an environment with snakemake installed: `conda activate <env_with_snakemake>`). Then run the workflow:
 
 ```
-snakemake --use-conda -j -s cellect-ldsc.snakefile
+snakemake --use-conda -j -s cellect-ldsc.snakefile --configfile example/config-ldsc_example.yml
 ```
 
-Running this command should take 5-15 minutes depending on the available number of cores on your system. If this is the first time running the workflow, the conda environments will install before the workflow runs.
+The above command is configured to output results in `./CELLECT-LDSC`. To change this open the `example/config-ldsc_example.yml` file and edit the `BASE_OUTPUT_DIR` to specify the output directory.
+
+The config file is preconfigured to prioritizing two cell-types from the [Mousebrain](http://mousebrain.org) dataset and five cell-types from the [Tabula Muris](http://tabula-muris.ds.czbiohub.org) dataset for each for the two GWAS datasets we just downloaded.
+
+Running the workflow should take 5-15 minutes depending on the available number of cores on your system. If this is the first time running the workflow, the conda environments will install before the workflow runs.
 
 ## Output files
 
-See [CELLECT LDSC Docs](https://github.com/perslab/CELLECT/wiki/CELLECT-LDSC-Docs) for description for the output files.
+In `./CELLECT-LDSC/results/prioritization.csv` you will see the following prioritization output:
 
+**INSERT TABLE HERE**
+
+See [CELLECT LDSC Docs](https://github.com/perslab/CELLECT/wiki/CELLECT-LDSC-Docs) for a full description for the output files.
+
+
+## Generating your own expression specificity inputs with CELLEX
+
+**TODO**
