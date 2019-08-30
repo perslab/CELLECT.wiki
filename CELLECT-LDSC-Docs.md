@@ -21,7 +21,7 @@ This parameter determines which analysis types will be run. You can run multiple
 - **`heritability_intervals`**: Estimate the '_interval_ heritability' of the cell-types listed in the `HERITABILITY_INPUT`. The heritability is estimated for five equally spaced intervals of the cell-type specificity values: (0-0.2], (0.2-0.4], (0.4-0.6], (0.6-0.8], (0.8-1], as well as the interval including zero values only ([0-0]). Again, specificity values must be constrained to 0-1.
 
 ### `SPECIFICITY_INPUT`
-Path to the expression specificity input matrix containing the cell-types to analyze. We recommend using [CELLEX](https://github.com/perslab/CELLEX) to generate the specificity input matrix.
+Path to the expression specificity input matrix containing the cell-types to analyze. 
 
 - tabular file (csv delimiter). Genes in the first column and cell-type annotations in the subsequent columns
 - cell-type annotation header names must not contain special characters, spaces or double underscores
@@ -35,6 +35,16 @@ Path to the expression specificity input matrix containing the cell-types to ana
 | **ENSG00000101440** | 0.21                      | ... | 0.89                         |
 
 NB: The specificity values should be between **0 and 1** if using CELLECT-LDSC to estimate cell-type annotation heritability.
+
+
+We recommend using the python program [CELLEX](https://github.com/perslab/CELLEX) to generate the specificity input matrix. Specificity inputs can be generated easily:
+```python
+import cellex
+eso = cellex.ESObject(df=sc_rnaseq_data, annotation=celltype_labels)
+eso.compute()
+eso.save('example/specificity_input_matrix.csv.gz')
+```
+
 
 ### `GWAS_SUMSTATS`: GWAS summary statistics
 
