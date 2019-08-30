@@ -94,15 +94,46 @@ Note that the generated output directories/files are dependent on what mode you 
 
 #### `prioritization.csv`
 **TODO: insert example and describe headers**
+**TODO: @Pascal: check for evt. conceptual misunderstandings and please feel free to rewrite subpar explanations**
 
-| **Name** 	      | **Coefficient**  | **Coefficient_std_error** | **Coefficient_P_value** |
-|---------------------|------------------|----------------------------|------------------------------|
-| **tabula_muris__Brain_Non-Myeloid.neuron** | 0.43             | ... | 0.11                         |
-| ...                 | ...              | ... | ...                          |
-| **ENSG00000101440** | 0.21             | ... | 0.89                         |
+- txt file (tab delimiter). Contains {Dataset id}__{annotation} on the first column, followed by statistics of the LDSC regression's coefficient. 
+- `Coefficient`: LDSC regresses GWAS sumstats on SNP LD scores. The set of SNPs will be annotation-specific, hence this coefficient will be an estimation of how much this annotation contributes to per-SNP heritability for a given GWAS trait. 
+- `Coefficient_std_error`: Standard error of our regression coefficient
+- `Coefficient_P_value`: P-value tests whether the annotation contributes *significantly* to per-SNP heritability. (This is conditioned on the effects of the annotations in the baseline model <-- ved ikke helt om jeg skal inkludere det her)
+
+This example sets the parameters as
+- `SPECIFICITY_INPUT: id = tabula_muris`
+- `ANALYSIS_TYPE: prioritization = True`
+and uses the Educational Attainment GWAS sumstats (Lee et al, 2018).
+
+| **Name** 	                         | **Coefficient**  | **Coefficient_std_error** | **Coefficient_P_value** |
+|----------------------------------------|------------------|---------------------------|-------------------------|
+| **tabula_muris__Marrow.naive_B_cell**  | 1.15e-08     | 3.27e-09	        | 2.20e-04            |
+| ... | ... | ... | ... |
+| **tabula_muris__Skin.leukocyte**       | -6.05e-09    | 2.57e-09              | 9.91e-01            |
 
 #### `conditional.csv`
 **TODO: insert example and describe headers**
+
+
+- txt file (tab delimiter). Contains {Dataset id}__{annotation} on the first column, followed by statistics of the LDSC regression's coefficient, but now conditioned on another annotation. 
+- `Coefficient`: Estimation of how much this annotation contributes to per-SNP heritability for a given GWAS trait, but with additional conditioning. 
+- `Coefficient_std_error`: Standard error of our regression coefficient
+- `Coefficient_P_value`: P-value tests whether the annotation contributes *significantly* to per-SNP heritability when conditioned on another annotation.
+
+This example utilizes the following parameters and the analysis is conditioned on Brain Non-myeloid oligodendrocytes:
+
+- `SPECIFICITY_INPUT: id = tabula_muris`
+- `ANALYSIS_TYPE: prioritization = True`
+- `ANALYSIS_TYPE: conditional = True`
+- `CONDITIONAL_INPUT id: tabula_muris`
+- `CONDITIONAL_INPUT annotations: 'Brain_Non-Myeloid.oligodendrocyte'`
+
+| **Name** 	                         | **Coefficient**  | **Coefficient_std_error** | **Coefficient_P_value** |
+|----------------------------------------|------------------|---------------------------|-------------------------|
+| **tabula_muris__Marrow.naive_B_cell**  | 1.27e-08     | 1.48e-09	        | 5.23e-18            |
+| ... | ... | ... | ... |
+| **tabula_muris__Skin.leukocyte**       | -5.67e-09    | 2.53e-09	        | 9.87e-01            |
 
 #### `heritability.csv`
 **TODO PT: insert example and describe headers**
