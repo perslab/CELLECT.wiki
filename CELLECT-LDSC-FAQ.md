@@ -1,4 +1,11 @@
 
+# Nomenclature
+
+**Q**: what is meant by "annotation"?
+
+**A**: We use the word "annotation" in two contexts:  
+1) Genomic 'annotation'. A continuous or discrete feature that can be used 'annotate' or partition the genome. In CELLECT we use cell-type expression specificity to generate cell-type _annotations_ - the basic units of the CELLECT prioritization analysis.
+2) 'Annotation' file (`.annot.gz`). If you are more curious, see the [LDSC documentation](https://github.com/bulik/ldsc/wiki/LD-Score-Estimation-Tutorial#step-1-creating-an-annot-file) for details on the file format.
 
 # Speed
 
