@@ -24,7 +24,10 @@ python ldsc/mtag_munge.py \
 --merge-alleles data/ldsc/w_hm3.snplist \
 --out example/BMI_Yengo2018
 
-# ---------------------- STEP 2: run CELLECT-LDSC ----------------- #
+# --- STEP 2: Generate cell-type specificity input using CELLEX --- #
+(CELLEX specificity files have been pre-generated for this tutorial)
+
+# ---------------------- STEP 3: run CELLECT-LDSC ----------------- #
 conda activate <env_with_snakemake>
 
 snakemake --use-conda -j -s cellect-ldsc.snakefile --configfile example/config-ldsc_example.yml
@@ -84,7 +87,24 @@ python ldsc/mtag_munge.py \
 --out example/BMI_Yengo2018
 ```
 
-## Step 2: Run CELLECT-LDSC
+## Step 2: Generate cell-type specificity input using CELLEX
+
+CELLECT uses cell-type specificity matrix files as input. We recommend using [CELLEX](https://github.com/perslab/CELLEX) to generate these files, which can be done in python in a few lines, e.g.:
+
+```python
+import cellex
+eso = cellex.ESObject(df=mousebrain_sc_rnaseq_data, annotation=celltype_labels)
+eso.compute()
+eso.save('example/mousebrain-test.csv.gz')
+```
+
+Here we have pre-generated two example CELLEX specificity files for you:
+[`example/mousebrain-test.csv.gz`](https://github.com/perslab/CELLECT/tree/master/example) and 
+[`example/tabula_muris-test.csv`](https://github.com/perslab/CELLECT/tree/master/example) 
+containing two cell-types from the [Mousebrain](http://mousebrain.org) dataset and five cell-types from the [Tabula Muris](http://tabula-muris.ds.czbiohub.org) dataset.
+
+
+## Step 3: Run CELLECT-LDSC
 
 Now we will run the workflow. Remember, running CELLECT-LDSC requires having the snakemake library available (e.g. activate an environment with snakemake installed: `conda activate <env_with_snakemake>`). Then run the workflow:
 
@@ -94,7 +114,8 @@ snakemake --use-conda -j -s cellect-ldsc.snakefile --configfile example/config-l
 
 The above command is configured to output results in `./CELLECT-LDSC`. To change this open the `example/config-ldsc_example.yml` file and edit the `BASE_OUTPUT_DIR` to specify the output directory.
 
-The config file is preconfigured to prioritizing two cell-types from the [Mousebrain](http://mousebrain.org) dataset and five cell-types from the [Tabula Muris](http://tabula-muris.ds.czbiohub.org) dataset for each for the two GWAS datasets we just downloaded.
+The config file is preconfigured to prioritizing the two CELLEX specificity inputs for each for the two GWAS datasets we just downloaded.
+
 
 Running the workflow should take 5-15 minutes depending on the available number of cores on your system. If this is the first time running the workflow, the conda environments will install before the workflow runs.
 
