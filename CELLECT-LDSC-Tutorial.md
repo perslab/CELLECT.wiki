@@ -113,12 +113,16 @@ Now we will run the workflow. Remember, running CELLECT-LDSC requires having the
 snakemake --use-conda -j -s cellect-ldsc.snakefile --configfile example/config-ldsc_example.yml
 ```
 
+
+The first time you run the workflow, snakemake will download and install local conda environments in `./.snakemake`. These environments ensure that all dependencies are correctly installed. CELLECT-LDSC is unlikely to work without the `--use-conda` flag.
+
+
 The above command is configured to output results in `./CELLECT-LDSC`. To change this open the `example/config-ldsc_example.yml` file and edit the `BASE_OUTPUT_DIR` to specify the output directory.
 
 The config file is preconfigured to prioritize the two CELLEX specificity inputs for each of the two GWAS datasets we just downloaded.
 
 
-Running the workflow should take 5-15 minutes depending on the available number of cores on your system. If this is the first time running the workflow, the conda environments will install before the workflow runs.
+Running the workflow should take 5-15 minutes depending on the available number of cores on your system. Here we run the workflow using all available cores on the computer (`-j`). If you wish to use only 4 cores, just pass the `-j 4` flag.
 
 ## Output files
 
