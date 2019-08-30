@@ -94,6 +94,11 @@ Note that the generated output directories/files are dependent on what mode you 
 
 #### `prioritization.csv`
 **TODO: insert example and describe headers**
+| **Name** 	      | **Coefficient**  | **Coefficient_std_error** | **Coefficient_P_value** |
+|---------------------|------------------|----------------------------|------------------------------|
+| **tabula_muris__Brain_Non-Myeloid.neuron** | 0.43             | ... | 0.11                         |
+| ...                 | ...              | ... | ...                          |
+| **ENSG00000101440** | 0.21             | ... | 0.89                         |
 
 #### `conditional.csv`
 **TODO: insert example and describe headers**
