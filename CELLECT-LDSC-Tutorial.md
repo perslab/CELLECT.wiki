@@ -1,4 +1,5 @@
-This tutorial will take you through running CELLECT-LDSC on two GWAS summary stats and two example expression specificity inputs. At the end of the tutorial, we show you how to generate your own expression specificity inputs using CELLEX.
+This tutorial will take you through running CELLECT-LDSC on two GWAS summary stats and two example expression specificity inputs. 
+
 
 ### Tl;dr
 
@@ -123,11 +124,7 @@ Running the workflow should take 5-15 minutes depending on the available number 
 
 In `./CELLECT-LDSC/results/prioritization.csv` you will see the following prioritization output:
 
-**INSERT TABLE HERE**
+**<<<<<<<<<<<<<<<<<<<<<<<<<<<<INSERT TABLE HERE>>>>>>>>>>>>>>>>>>>>>>>>>>>>**
 
 See [CELLECT LDSC Docs](https://github.com/perslab/CELLECT/wiki/CELLECT-LDSC-Docs) for a full description for the output files.
 
-
-## Generating your own expression specificity inputs with CELLEX
-
-**TODO**
