@@ -124,7 +124,7 @@ Running the workflow should take 5-15 minutes depending on the available number 
 
 In `./CELLECT-LDSC/results/prioritization.csv` you will see the following prioritization output:
 
-**<<<<<<<<<<<<<<<<<<<<<<<<<<<<INSERT TABLE HERE>>>>>>>>>>>>>>>>>>>>>>>>>>>>**
+**.............................INSERT TABLE HERE..............................**
 
 See [CELLECT LDSC Docs](https://github.com/perslab/CELLECT/wiki/CELLECT-LDSC-Docs) for a full description for the output files.
 
