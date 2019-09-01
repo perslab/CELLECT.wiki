@@ -138,6 +138,14 @@ This example utilizes the following parameters and the analysis is conditioned o
 #### `heritability.csv`
 **TODO PT: insert example and describe headers**
 
+| **Category** 	                            | **Prop._SNPs**  | **Prop._h2** | **Prop._h2_std_error** | **Enrichment** | **Enrichment_std_error** | **Enrichment_p** | **Coefficient** | **Coefficient_std_error**  | **Coefficient_z-score**   |
+|---|---|---|---|---|---|---|---|---|---|
+| **tabula_muris__Marrow.naive_B_cell**   | 0.080           | 0.096        | 0.0051                 | 1.189            | 0.063                   | 0.003e-3        | 4.631e-9        | 2.417e-9     | 2.417e-9               | 1.92e-11         |
+|...|...|...|...|...|...|...|...|...|...|
+| **tabula_muris__Marrow.Skin.leukocyte** | 0.053           | 0.059        | 0.0036                 | 1.105            | 0.068                   | 1.646e-9        | 0.121           | -5.67e-09    | 2.473e-9               | 0.665             |
+
+
+
 #### `heritability_intervals.csv`
 **TODO PT: insert example and describe headers**
 
@@ -175,6 +183,8 @@ _Resource notes_: CPU intensive step. The computation time scales linearly with:
 Runtime examples:
 * `analysis_type=prioritization`: 3 specificity inputs (~450 annotations total) takes ~ 2 hours using 80 parallel jobs
 * `analysis_type=prioritization`: 1 specificity inputs (~100 annotations total) takes ~ **XXX hours** using 80 parallel jobs
+* `analysis_type=prioritization`: 1 specificity inputs (~100 annotations total) takes ~ 0.5 hour using 10 parallel jobs
+* `analysis_type=conditional`: 1 specificity inputs (10 conditional annotations, with ~100 annotations in total) takes ~ 0.75 hour using 10 parallel jobs
 * `analysis_type=heritability`: 1 specificity inputs (~10 annotations total) takes ~ **XXX hours** using 80 parallel jobs
 
 
