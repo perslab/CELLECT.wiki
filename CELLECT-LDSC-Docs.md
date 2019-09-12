@@ -95,11 +95,12 @@ Note that the generated output directories/files are dependent on what mode you 
 #### `prioritization.csv`
 **TODO: insert example and describe headers**
 **TODO: @Pascal: check for evt. conceptual misunderstandings and please feel free to rewrite subpar explanations**
+**TODO: @Ben: Cut off Coefficient-associtated columns (redundant if we have prioritization.csv) 
 
 - txt file (tab delimiter). Contains {Dataset id}__{annotation} on the first column, followed by statistics of the LDSC regression's coefficient. 
 - `Coefficient`: LDSC regresses GWAS sumstats on SNP LD scores. The set of SNPs will be annotation-specific, hence this coefficient will be an estimation of how much this annotation contributes to per-SNP heritability for a given GWAS trait. 
 - `Coefficient_std_error`: Standard error of our regression coefficient
-- `Coefficient_P_value`: P-value tests whether the annotation contributes *significantly* to per-SNP heritability. (This is conditioned on the effects of the annotations in the baseline model <-- ved ikke helt om jeg skal inkludere det her)
+- `Coefficient_P_value`: P-value tests whether the annotation contributes *significantly* to per-SNP heritability. This is conditioned on the baseline model.
 
 This example sets the parameters as
 - `SPECIFICITY_INPUT: id = tabula_muris`
@@ -181,10 +182,9 @@ _Resource notes_: CPU intensive step. The computation time scales linearly with:
 * Building the snakemake workflow DAG can take a long time if you are analyzing many cell-type annotations (and/or GWAS). You can be speed-up the DAG building step if disabling `analysis_type=heritability`.
 
 Runtime examples:
-* `analysis_type=prioritization`: 3 specificity inputs (~450 annotations total) takes ~ 2 hours using 80 parallel jobs
-* `analysis_type=prioritization`: 1 specificity inputs (~100 annotations total) takes ~ **XXX hours** using 80 parallel jobs
-* `analysis_type=prioritization`: 1 specificity inputs (~100 annotations total) takes ~ 0.5 hour using 10 parallel jobs
-* `analysis_type=conditional`: 1 specificity inputs (10 conditional annotations, with ~100 annotations in total) takes ~ 0.75 hour using 10 parallel jobs
-* `analysis_type=heritability`: 1 specificity inputs (~10 annotations total) takes ~ **XXX hours** using 80 parallel jobs
+* `analysis_type=prioritization`: 3 specificity inputs (~450 annotations total) takes ~ 2 hours using 80 parallel jobs (`-j 80` )
+* `analysis_type=prioritization`: 1 specificity inputs (~100 annotations total) takes ~ 0.5 hour using 10 parallel jobs (`-j 10`)
+* `analysis_type=conditional`: 1 specificity inputs (10 conditional annotations, with ~100 annotations in total) takes ~ 0.75 hour using 10 parallel jobs (`-j 10`)
+* `analysis_type=heritability`: 1 specificity inputs (~10 annotations total) takes ~ 1 hour using 10 parallel jobs (`-j 10` )
 
 
