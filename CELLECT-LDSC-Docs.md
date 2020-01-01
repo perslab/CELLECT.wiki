@@ -140,8 +140,6 @@ _Resource notes_: CPU intensive step. The computation time scales linearly with:
 
 ## Runtime
 
-**TODO IMPROVE**
-
 * Computation of LD scores takes the longest time but only needs to be done once per specificity input. 
 * The computational time for `analysis_type=prioritization` or `analysis_type=conditional` generally scales linearly with the number of GWAS traits and cell-type annotations analyzed.
 * If using LD-based windows instead of the default kb-defined windows the runtime may double or triple.
