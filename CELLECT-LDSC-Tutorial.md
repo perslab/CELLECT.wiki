@@ -9,8 +9,8 @@ cd ~/CELLECT
 wget https://portals.broadinstitute.org/collaboration/giant/images/c/c8/Meta-analysis_Locke_et_al%2BUKBiobank_2018_UPDATED.txt.gz -P example/
 wget https://www.dropbox.com/s/ho58e9jmytmpaf8/GWAS_EA_excl23andMe.txt -P example/
 
-conda env create -f ldsc/environment_munge.yml
-conda activate ldsc_munge
+conda env create -f ldsc/environment_munge_ldsc.yml
+conda activate munge_ldsc
 
 python ldsc/mtag_munge.py \
 --sumstats example/GWAS_EA_excl23andMe.txt \
@@ -45,8 +45,8 @@ cd ~/CELLECT
 Create a new conda environment that has the correct package versions for GWAS munging:
 
 ```
-conda env create -f ldsc/environment_munge.yml # creates 'ldsc_munge' environment 
-conda activate ldsc_munge
+conda env create -f ldsc/environment_munge_ldsc.yml # creates 'munge_ldsc' environment 
+conda activate munge_ldsc
 ```
 
 ### Step 1: Download and munge GWAS 
@@ -58,7 +58,7 @@ wget https://portals.broadinstitute.org/collaboration/giant/images/c/c8/Meta-ana
 wget https://www.dropbox.com/s/ho58e9jmytmpaf8/GWAS_EA_excl23andMe.txt -P example/
 ```
 
-Munge the GWAS data. This step ensures that 1) the GWAS summary stats are correctly formatted; 2) we only analyze HapMap3 SNPs. We suggest using the script `ldsc/mtag_munge.py` for munging:
+Munge the GWAS data. This step ensures that 1) the GWAS summary stats are correctly formatted; 2) we only analyze HapMap3 SNPs. We suggest using the script `ldsc/mtag_munge.py` for munging as it has more options:
 
 ```bash
 python ldsc/mtag_munge.py \
@@ -68,15 +68,6 @@ python ldsc/mtag_munge.py \
 --out example/EA3_Lee2018
 ```
 
-you will essentially get the same results if using `ldsc/munge_sumstats.py` (just using `--N` instead of `--n-value` argument):
-
-```bash
-python ldsc/munge_sumstats.py \
---sumstats example/GWAS_EA_excl23andMe.txt \
---merge-alleles data/ldsc/w_hm3.snplist \
---N 766345 \
---out example/EA3_Lee2018
-```
 
 Munge BMI GWAS: 
 ```bash
@@ -87,6 +78,21 @@ python ldsc/mtag_munge.py \
 --merge-alleles data/ldsc/w_hm3.snplist \
 --out example/BMI_Yengo2018
 ```
+
+
+***
+**Bonus info**: you will essentially get the same results if using `ldsc/munge_sumstats.py` (just using `--N` instead of `--n-value` argument):
+
+```bash
+python ldsc/munge_sumstats.py \
+--sumstats example/GWAS_EA_excl23andMe.txt \
+--merge-alleles data/ldsc/w_hm3.snplist \
+--N 766345 \
+--out example/EA3_Lee2018
+```
+
+Run `python ldsc/munge_sumstats.py -h` and `python ldsc/mtag_munge.py -h` to see how the two programs differ in the options.
+
 
 ## Step 2: Generate cell-type specificity input using CELLEX
 
