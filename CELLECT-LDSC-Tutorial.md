@@ -113,7 +113,13 @@ containing two cell-types from the [Mousebrain](http://mousebrain.org) dataset a
 
 ## Step 3: Run CELLECT-LDSC
 
-Now we will run the workflow. Remember, running CELLECT-LDSC requires having the snakemake library available (e.g. activate an environment with snakemake installed: `conda activate <env_with_snakemake>`). Then run the workflow:
+Now we will run the workflow. Remember, running CELLECT-LDSC requires having the snakemake library available (e.g. activate an environment with snakemake installed:) 
+
+```
+conda activate <env_with_snakemake>
+``` 
+
+Then run the workflow:
 
 ```
 snakemake --use-conda -j -s cellect-ldsc.snakefile --configfile example/config-ldsc_example.yml
