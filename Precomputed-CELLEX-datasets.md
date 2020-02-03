@@ -1,4 +1,4 @@
-You can download and use these precomputed CELLEX expression specificity matrices as input to CELLECT. (Where ever relevant, mouse genes have been mapped to human ortholog genes.)
+You can download and use these precomputed CELLEX expression specificity matrices as input to CELLECT. (Whereever relevant, mouse genes have been mapped to human ortholog genes.)
 
 ### Precomputed CELLEX datasets
 
