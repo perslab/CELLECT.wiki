@@ -81,7 +81,7 @@ python ldsc/mtag_munge.py \
 
 
 ***
-**Bonus info**: you will essentially get the same results if using `ldsc/munge_sumstats.py` (just using `--N` instead of `--n-value` argument):
+**Bonus info 1**: you will essentially get the same results if using `ldsc/munge_sumstats.py` (just using `--N` instead of `--n-value` argument):
 
 ```bash
 python ldsc/munge_sumstats.py \
@@ -93,6 +93,7 @@ python ldsc/munge_sumstats.py \
 
 Run `python ldsc/munge_sumstats.py -h` and `python ldsc/mtag_munge.py -h` to see how the two programs differ in the options.
 
+**Bonus info 2**: On the wiki page [GWAS-datasets](https://github.com/perslab/CELLECT/wiki/GWAS-datasets) we list several repositories containing publically available GWAS summary statistics. Check it out if you want to 'bulk download' GWAS summary stats.
 
 ## Step 2: Generate cell-type specificity input using CELLEX
 
