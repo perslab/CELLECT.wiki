@@ -94,8 +94,9 @@ Note that the generated output directories/files are dependent on what mode you 
 
 
 #### `prioritization.csv`
-This file is generated if `prioritization: True` is specified in the config file under `ANALYSIS_TYPE`.
+This file is generated if `prioritization: True` is specified in the config file under `ANALYSIS_TYPE`.  
 
+Columns:
 - `gwas`: GWAS study ID (specified in the config file)
 - `specificity_id`: expression specificity dataset ID (specified in the config file)
 - `annotation`: annotation ID (cell-type or tissue)
@@ -103,19 +104,23 @@ This file is generated if `prioritization: True` is specified in the config file
 - `beta_se`: standard error for the regression coefficient
 - `pvalue`: p-value for the positive association between trait heritability and cell-type annotation values. More formally, it is the p-value from a one-sided test that `beta > 0`
 
-For an example output file see [timshel-bmicelltypes/results/cellect_ldsc/prioritization.csv](https://github.com/perslab/timshel-bmicelltypes/blob/master/results/cellect_ldsc/prioritization.csv)
-For an example plot of the output file, see [https://github.com/perslab/timshel-bmicelltypes/blob/master/src/publication/figs/fig_celltypepriori.tm.pdf).
+For an example output file see [prioritization.csv](https://github.com/perslab/timshel-bmicelltypes/blob/master/results/cellect_ldsc/prioritization.csv)
+For an example plot of the output file, see [fig_celltypepriori.pdf](https://github.com/perslab/timshel-bmicelltypes/blob/master/src/publication/figs/fig_celltypepriori.tm.pdf).
 
 
 
 #### `conditional.csv`
 This file is generated if `conditional: True` is specified in the config file under `ANALYSIS_TYPE`.  
 
-**The file contained the same columns as `prioritization.csv` but with an extra column** `conditional_annotation` listing the annotation conditioned on. For an example see [timshel-bmicelltypes/results/cellect_ldsc/conditional.csv](https://github.com/perslab/timshel-bmicelltypes/blob/master/results/cellect_ldsc/conditional.csv)
+Columns:
+**The file contained the same columns as `prioritization.csv` but with an extra column** `conditional_annotation` listing the annotation conditioned on.   
+
+For an example see [conditional.csv](https://github.com/perslab/timshel-bmicelltypes/blob/master/results/cellect_ldsc/conditional.csv)
 
 #### `heritability.csv`
 This file is generated if `heritability: True` is specified in the config file under `ANALYSIS_TYPE`.  
 
+Columns:
 - `gwas`: GWAS study ID (specified in the config file)
 - `specificity_id`: expression specificity dataset ID (specified in the config file)
 - `annotation`: annotation ID (cell-type or tissue)
@@ -126,7 +131,7 @@ This file is generated if `heritability: True` is specified in the config file u
 - `h2_enrichment_se`: standard error for the heritability enrichment
 - `h2_enrichment_pvalue`: p-value for the heritability enrichment
 
-For an example output file see [timshel-bmicelltypes/results/cellect_ldsc/heritability.csv](https://github.com/perslab/timshel-bmicelltypes/blob/master/results/cellect_ldsc/heritability.csv)
+For an example output file see [heritability.csv](https://github.com/perslab/timshel-bmicelltypes/blob/master/results/cellect_ldsc/heritability.csv)
 For an example plot of the output file, see [fig_conditional.pdf](https://github.com/perslab/timshel-bmicelltypes/blob/master/src/publication/figs/fig_celltypepriori_mb_conditional-4x6.pdf).
 
 For details on the math and implementation of heritability estimation using S-LDSC, please see [LDSC Partitioned Heritability wiki](https://github.com/bulik/ldsc/wiki/Partitioned-Heritability), [Finucane, Nature Genetics 2015](https://www.nature.com/articles/ng.3404) and [Gazal, Nature Genetics 2017](https://www.nature.com/articles/ng.3954). 
@@ -135,6 +140,7 @@ For details on the math and implementation of heritability estimation using S-LD
 #### `heritability_intervals.csv`
 This file is generated if `heritability_intervals: True` is specified in the config file under `ANALYSIS_TYPE`.  
 
+Columns: 
 - `gwas`: GWAS study ID (specified in the config file)
 - `specificity_id`: expression specificity dataset ID (specified in the config file)
 - `annotation`: annotation ID (cell-type or tissue)
@@ -147,7 +153,7 @@ This file is generated if `heritability_intervals: True` is specified in the con
 - `enr_se`: same as `h2_enrichment_se` in in `heritability.csv`
 - `enr_pval`: same as `h2_enrichment_pvalue` in in `heritability.csv`
 
-For an example file see [timshel-bmicelltypes/results/cellect_ldsc/heritability_intervals.csv](https://github.com/perslab/timshel-bmicelltypes/blob/master/results/cellect_ldsc/heritability_intervals.csv). For an example plot of the output file, see [fig_h2_annotation_intervals.pdf](https://github.com/perslab/timshel-bmicelltypes/blob/master/src/publication/figs/fig_h2_annotation_intervals.som.fdr_celltypes.BMI_UKBB_Loh2018-HEIGHT_UKBB_Loh2018-WHRadjBMI_UKBB_Loh2018.pdf)
+For an example file see [heritability_intervals.csv](https://github.com/perslab/timshel-bmicelltypes/blob/master/results/cellect_ldsc/heritability_intervals.csv). For an example plot of the output file, see [fig_h2_annotation_intervals.pdf](https://github.com/perslab/timshel-bmicelltypes/blob/master/src/publication/figs/fig_h2_annotation_intervals.som.fdr_celltypes.BMI_UKBB_Loh2018-HEIGHT_UKBB_Loh2018-WHRadjBMI_UKBB_Loh2018.pdf)
 
 For details on the math and implementation of heritability estimation for 'annotation intervals', please see [LDSC Partitioned Heritability from Continuous Annotations wiki](https://github.com/bulik/ldsc/wiki/Partitioned-Heritability) and [Gazal, Nature Genetics 2017](https://www.nature.com/articles/ng.3954).  
 
