@@ -17,8 +17,8 @@ This parameter determines which analysis types will be run. You can run multiple
 
 - **`prioritization`**: Performs cell-type prioritization on all cell-types in the specificity input.
 - **`conditional`**: Performs cell-type prioritization on all cell-types in the specificity input _conditioned_ on each cell-type listed in the `CONDITIONAL_INPUT` argument (see config file for details).
-- **`heritability`**: Estimate the heritability of cell-types listed in the `HERITABILITY_INPUT` argument (see config file for details). Note that your specificity values should be constrained to  **0-1** for this estimation to be valid. (Specificity input generated from CELLEX is constrained to 0-1.)
-- **`heritability_intervals`**: Estimate the '_interval_ heritability' of the cell-types listed in the `HERITABILITY_INPUT`. The heritability is estimated for five equally spaced intervals of the cell-type specificity values: (0-0.2], (0.2-0.4], (0.4-0.6], (0.6-0.8], (0.8-1], as well as the interval including zero values only ([0-0]). Again, specificity values must be constrained to 0-1.
+- **`heritability`**: Estimate the SNP heritability of cell-types listed in the `HERITABILITY_INPUT` argument (see config file for details). Note that your specificity values should be constrained to  **0-1** for this estimation to be valid. (Specificity input generated from CELLEX is constrained to 0-1.)
+- **`heritability_intervals`**: Estimate the '_interval_ heritability' of the cell-types listed in the `HERITABILITY_INPUT`. The heritability is estimated for five equally spaced intervals of the cell-type specificity values: (0-0.2], (0.2-0.4], (0.4-0.6], (0.6-0.8], (0.8-1], as well as the interval including zero values only ([0-0]). Specificity values must be constrained to 0-1.
 
 ### `SPECIFICITY_INPUT`
 Path to the expression specificity input matrix containing the cell-types to analyze. 
@@ -48,7 +48,8 @@ eso.save('example/specificity_input_matrix.csv.gz')
 
 ### `GWAS_SUMSTATS`: GWAS summary statistics
 
-Munged summary statistics for a given trait. See the CELLECT-LDSC tutorial for an example of munging summary statistics.
+Munged summary statistics for a given trait. See the [CELLECT-LDSC tutorial](https://github.com/perslab/CELLECT/wiki/CELLECT-LDSC-Tutorial) for an example of munging summary statistics. For a collection of GWAS data repositories, see our [GWAS-datasets wikipage](https://github.com/perslab/CELLECT/wiki/GWAS-datasets).
+
 
 ### `WINDOW_DEFINITION`
 The `WINDOW_DEFINITION` parameters are used for mapping gene specificity values to SNPs.
@@ -93,28 +94,62 @@ Note that the generated output directories/files are dependent on what mode you 
 
 
 #### `prioritization.csv`
+This file is generated if `prioritization: True` is specified in the config file under `ANALYSIS_TYPE`.
 
-- `gwas`: GWAS study
-- `specificity_id`: Expression specificity dataset ID
+- `gwas`: GWAS study ID (specified in the config file)
+- `specificity_id`: expression specificity dataset ID (specified in the config file)
 - `annotation`: annotation ID (cell-type or tissue)
 - `beta`: regression effect size estimate for given annotation. This represents the change in per-SNP heritability due to the given cell type annotation, beyond what is explained by the set of all genes and baseline model
-- `beta_se`: Standard error for the regression coefficient
-- `pvalue`: P-value for the positive association between trait heritability and cell-type annotation values. More formally, it is the p-value from a one-sided test that `beta > 0`
+- `beta_se`: standard error for the regression coefficient
+- `pvalue`: p-value for the positive association between trait heritability and cell-type annotation values. More formally, it is the p-value from a one-sided test that `beta > 0`
+
+For an example output file see [timshel-bmicelltypes/results/cellect_ldsc/prioritization.csv](https://github.com/perslab/timshel-bmicelltypes/blob/master/results/cellect_ldsc/prioritization.csv)
+For an example plot of the output file, see [https://github.com/perslab/timshel-bmicelltypes/blob/master/src/publication/figs/fig_celltypepriori.tm.pdf).
 
 
-| gwas          | specificity_id    | annotation                            | beta                   | beta_se                | pvalue               |
-|---------------|-------------------|---------------------------------------|------------------------|------------------------|----------------------|
-| BMI_Yengo2018 | tabula_muris-test | Brain_Non-Myeloid.Bergmann_glial_cell | 9.231153572792368e-09  | 4.019151323331188e-09  | 0.010815326414746898 |
-| BMI_Yengo2018 | tabula_muris-test | Bladder.bladder_cell                  | -5.004712418748802e-10 | 3.2673818983229307e-09 | 0.5608686595651585   |
 
 #### `conditional.csv`
-**DOCUMENTATION WILL BE UPDATED SOON**
+This file is generated if `conditional: True` is specified in the config file under `ANALYSIS_TYPE`.  
+
+**The file contained the same columns as `prioritization.csv` but with an extra column** `conditional_annotation` listing the annotation conditioned on. For an example see [timshel-bmicelltypes/results/cellect_ldsc/conditional.csv](https://github.com/perslab/timshel-bmicelltypes/blob/master/results/cellect_ldsc/conditional.csv)
 
 #### `heritability.csv`
-**DOCUMENTATION WILL BE UPDATED SOON**
+This file is generated if `heritability: True` is specified in the config file under `ANALYSIS_TYPE`.  
+
+- `gwas`: GWAS study ID (specified in the config file)
+- `specificity_id`: expression specificity dataset ID (specified in the config file)
+- `annotation`: annotation ID (cell-type or tissue)
+- `Prop._SNPs`: 'annotation size' that measures the proportion of SNPs covered by the cell-type/tissue annotation (0 means no SNPs were covered by the annotation; 1 means all SNPs were covered)
+- `Prop._h2`: proportion of trait SNP heritability explained by the annotation
+- `Prop._h2_std_error`: standard error for the annotation's heritability estimate
+- `h2_enrichment`: annotation heritability enrichment (Prop._h2/Prop._SNPs)
+- `h2_enrichment_se`: standard error for the heritability enrichment
+- `h2_enrichment_pvalue`: p-value for the heritability enrichment
+
+For an example output file see [timshel-bmicelltypes/results/cellect_ldsc/heritability.csv](https://github.com/perslab/timshel-bmicelltypes/blob/master/results/cellect_ldsc/heritability.csv)
+For an example plot of the output file, see [fig_conditional.pdf](https://github.com/perslab/timshel-bmicelltypes/blob/master/src/publication/figs/fig_celltypepriori_mb_conditional-4x6.pdf).
+
+For details on the math and implementation of heritability estimation using S-LDSC, please see [LDSC Partitioned Heritability wiki](https://github.com/bulik/ldsc/wiki/Partitioned-Heritability), [Finucane, Nature Genetics 2015](https://www.nature.com/articles/ng.3404) and [Gazal, Nature Genetics 2017](https://www.nature.com/articles/ng.3954). 
+
 
 #### `heritability_intervals.csv`
-**DOCUMENTATION WILL BE UPDATED SOON**
+This file is generated if `heritability_intervals: True` is specified in the config file under `ANALYSIS_TYPE`.  
+
+- `gwas`: GWAS study ID (specified in the config file)
+- `specificity_id`: expression specificity dataset ID (specified in the config file)
+- `annotation`: annotation ID (cell-type or tissue)
+- `q`: this column lists the expression specificity interval. The five values and corresponding intervals are: `0`=[0-0], `1`=(0-0.2], `2`=(0.2-0.4], `3`=(0.4-0.6], `4`=(0.6-0.8], `5`=(0.8-1]
+- `h2g`: heritability estimate
+- `h2g_se`: standard error of the heritability estimate
+- `prop_h2g`: same as `Prop._h2` in in `heritability.csv`
+- `prop_h2g_se`: `Prop._h2_std_error` in in `heritability.csv`
+- `enr`: same as `h2_enrichment` in in `heritability.csv`
+- `enr_se`: same as `h2_enrichment_se` in in `heritability.csv`
+- `enr_pval`: same as `h2_enrichment_pvalue` in in `heritability.csv`
+
+For an example file see [timshel-bmicelltypes/results/cellect_ldsc/heritability_intervals.csv](https://github.com/perslab/timshel-bmicelltypes/blob/master/results/cellect_ldsc/heritability_intervals.csv). For an example plot of the output file, see [fig_h2_annotation_intervals.pdf](https://github.com/perslab/timshel-bmicelltypes/blob/master/src/publication/figs/fig_h2_annotation_intervals.som.fdr_celltypes.BMI_UKBB_Loh2018-HEIGHT_UKBB_Loh2018-WHRadjBMI_UKBB_Loh2018.pdf)
+
+For details on the math and implementation of heritability estimation for 'annotation intervals', please see [LDSC Partitioned Heritability from Continuous Annotations wiki](https://github.com/bulik/ldsc/wiki/Partitioned-Heritability) and [Gazal, Nature Genetics 2017](https://www.nature.com/articles/ng.3954).  
 
 ## Technical notes on the workflow, regression and resource usage
 
