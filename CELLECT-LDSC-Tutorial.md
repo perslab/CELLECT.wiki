@@ -103,7 +103,7 @@ CELLECT uses cell-type specificity matrix files as input. We recommend using [CE
 import cellex
 eso = cellex.ESObject(df=mousebrain_sc_rnaseq_data, annotation=celltype_labels)
 eso.compute()
-eso.save('example/mousebrain-test.csv.gz')
+eso.results["esmu"].to_csv("mousebrain-test.csv.gz")
 ```
 
 Here we have pre-generated two example CELLEX specificity files for you:
