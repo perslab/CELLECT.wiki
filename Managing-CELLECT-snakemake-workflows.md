@@ -3,7 +3,7 @@
 
 ### Configuration
 
-`snakemake --configfile <CONFIGFILE.yml>`: use specific config file, instead of the default config file (e.g. `config-ldsc.yml`)
+`snakemake --configfile <CONFIGFILE.yml>`: use specific config file, instead of the default config file (e.g. `config-ldsc.yml` or `config-magma.yml`)
 
 
 ### Control resources
