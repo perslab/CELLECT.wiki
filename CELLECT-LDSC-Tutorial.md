@@ -16,13 +16,18 @@ python ldsc/mtag_munge.py \
 --sumstats example/GWAS_EA_excl23andMe.txt \
 --merge-alleles data/ldsc/w_hm3.snplist \
 --n-value 766345 \
+--keep-pval \
+--p P \
 --out example/EA3_Lee2018
+
 
 python ldsc/mtag_munge.py \
 --sumstats example/Meta-analysis_Locke_et_al+UKBiobank_2018_UPDATED.txt.gz \
 --a1 Tested_Allele \
 --a2 Other_Allele \
 --merge-alleles data/ldsc/w_hm3.snplist \
+--keep-pval \
+--p P \
 --out example/BMI_Yengo2018
 
 # --- STEP 2: Generate cell-type specificity input using CELLEX --- #
@@ -31,7 +36,7 @@ python ldsc/mtag_munge.py \
 # ---------------------- STEP 3: run CELLECT-LDSC ----------------- #
 conda activate <env_with_snakemake>
 
-snakemake --use-conda -j -s cellect-ldsc.snakefile --configfile example/config-ldsc_example.yml
+snakemake --use-conda -j -s cellect-ldsc.snakefile --configfile example/config_example.yml
 ```
 
 
@@ -65,6 +70,8 @@ python ldsc/mtag_munge.py \
 --sumstats example/GWAS_EA_excl23andMe.txt \
 --merge-alleles data/ldsc/w_hm3.snplist \
 --n-value 766345 \
+--keep-pval \
+--p P \
 --out example/EA3_Lee2018
 ```
 
@@ -76,6 +83,8 @@ python ldsc/mtag_munge.py \
 --a1 Tested_Allele \
 --a2 Other_Allele \
 --merge-alleles data/ldsc/w_hm3.snplist \
+--keep-pval \
+--p P \
 --out example/BMI_Yengo2018
 ```
 
@@ -88,6 +97,8 @@ python ldsc/munge_sumstats.py \
 --sumstats example/GWAS_EA_excl23andMe.txt \
 --merge-alleles data/ldsc/w_hm3.snplist \
 --N 766345 \
+--keep-pval \
+--p P \
 --out example/EA3_Lee2018
 ```
 
@@ -123,14 +134,14 @@ conda activate <env_with_snakemake>
 Then run the workflow:
 
 ```
-snakemake --use-conda -j -s cellect-ldsc.snakefile --configfile example/config-ldsc_example.yml
+snakemake --use-conda -j -s cellect-ldsc.snakefile --configfile example/config_example.yml
 ```
 
 
 The first time you run the workflow, snakemake will download and install local conda environments in `./.snakemake`. These environments ensure that all dependencies are correctly installed. CELLECT-LDSC is unlikely to work without the `--use-conda` flag.
 
 
-The above command is configured to output results in `./CELLECT-LDSC`. To change this open the `example/config-ldsc_example.yml` file and edit the `BASE_OUTPUT_DIR` to specify the output directory.
+The above command is configured to output results in `./CELLECT-EXAMPLE`. To change this open the `example/config_example.yml` file and edit the `BASE_OUTPUT_DIR` to specify the output directory.
 
 The config file is preconfigured to prioritize the two CELLEX specificity inputs for each of the two GWAS datasets we just downloaded.
 
@@ -139,7 +150,7 @@ Running the workflow should take 5-15 minutes depending on the available number 
 
 ## Output files
 
-In `./CELLECT-LDSC/results/prioritization.csv` you will see the following prioritization output:
+In `./CELLECT-EXAMPLE/CELLECT-LDSC/results/prioritization.csv` you will see the following prioritization output:
 
 ```
 gwas,specificity_id,annotation,beta,beta_se,pvalue
@@ -161,4 +172,3 @@ EA3_Lee2018,mousebrain-test,ABC,-7.091136899549197e-09,1.749536904646236e-09,0.9
 
 
 See [CELLECT LDSC Docs](https://github.com/perslab/CELLECT/wiki/CELLECT-LDSC-Docs) for a full description for the output files.
-
