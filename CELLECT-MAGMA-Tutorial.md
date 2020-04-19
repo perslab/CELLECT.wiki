@@ -17,7 +17,7 @@ python ldsc/mtag_munge.py \
 --merge-alleles data/ldsc/w_hm3.snplist \
 --n-value 766345 \
 --keep-pval \
---p P \
+--p PVAL \
 --out example/EA3_Lee2018
 
 python ldsc/mtag_munge.py \
@@ -25,7 +25,7 @@ python ldsc/mtag_munge.py \
 --a1 Tested_Allele \
 --a2 Other_Allele \
 --keep-pval \
---p P \
+--p PVAL \
 --merge-alleles data/ldsc/w_hm3.snplist \
 --out example/BMI_Yengo2018
 
