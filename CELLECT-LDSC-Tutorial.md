@@ -17,7 +17,7 @@ python ldsc/mtag_munge.py \
 --merge-alleles data/ldsc/w_hm3.snplist \
 --n-value 766345 \
 --keep-pval \
---p P \
+--p PVAL \
 --out example/EA3_Lee2018
 
 
@@ -27,7 +27,7 @@ python ldsc/mtag_munge.py \
 --a2 Other_Allele \
 --merge-alleles data/ldsc/w_hm3.snplist \
 --keep-pval \
---p P \
+--p PVAL \
 --out example/BMI_Yengo2018
 
 # --- STEP 2: Generate cell-type specificity input using CELLEX --- #
@@ -71,7 +71,7 @@ python ldsc/mtag_munge.py \
 --merge-alleles data/ldsc/w_hm3.snplist \
 --n-value 766345 \
 --keep-pval \
---p P \
+--p PVAL \
 --out example/EA3_Lee2018
 ```
 
@@ -84,7 +84,7 @@ python ldsc/mtag_munge.py \
 --a2 Other_Allele \
 --merge-alleles data/ldsc/w_hm3.snplist \
 --keep-pval \
---p P \
+--p PVAL \
 --out example/BMI_Yengo2018
 ```
 
@@ -98,7 +98,7 @@ python ldsc/munge_sumstats.py \
 --merge-alleles data/ldsc/w_hm3.snplist \
 --N 766345 \
 --keep-pval \
---p P \
+--p PVAL \
 --out example/EA3_Lee2018
 ```
 
