@@ -45,18 +45,21 @@ eso.save('example/specificity_input_matrix.csv.gz')
 
 ### `GWAS_SUMSTATS`: GWAS summary statistics
 
-Munged summary statistics for a given trait. Can be compressed / uncompressed. See the [CELLECT-LDSC tutorial](https://github.com/perslab/CELLECT/wiki/CELLECT-LDSC-Tutorial) for an example of munging summary statistics. For a collection of GWAS data repositories, see our [GWAS-datasets wikipage](https://github.com/perslab/CELLECT/wiki/GWAS-datasets).
+Munged summary statistics for a given trait. The respective files can be compressed (gz/bz2 formats are supported) or uncompressed. See the [CELLECT-LDSC tutorial](https://github.com/perslab/CELLECT/wiki/CELLECT-LDSC-Tutorial) for an example of munging summary statistics. For a collection of GWAS data repositories, see our [GWAS-datasets wikipage](https://github.com/perslab/CELLECT/wiki/GWAS-datasets).
 
 For CELLECT-LDSC, the following columns must be present in a GWAS file:
 <ul>
 <li>SNP</li>
-<li>A1</li>
-<li>A2</li>
-<li>Z</li>
 <li>N</li>
+<li>Z</li>
 </ul>
 
-In addition to the parameters described above, CELLECT-MAGMA requires the P (P-value) column.
+For CELLECT-MAGMA, the required columns are partially different:
+<ul>
+<li>SNP</li>
+<li>N</li>
+<li>PVAL</li>
+</ul>
 
 
 ### `WINDOW_DEFINITION`
