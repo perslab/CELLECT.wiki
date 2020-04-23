@@ -29,7 +29,7 @@ _Resource notes_: CPU intensive step. The computation time scales linearly with 
 * The gene analysis takes the longest time but only needs to be done once per GWAS. 
 * The computational time for `analysis_type=prioritization` or `analysis_type=conditional` generally scales linearly with the number of GWAS traits and cell-type annotations analyzed.
 * Building the snakemake workflow DAG can take a long time if you are analyzing many cell-type annotations (and/or GWAS). 
-* Restarting the CELLECT-MAGMA pipeline on the previously analysed data takes longer, if the input GWAS files are provided in the compressed format (gz / bz2 are supported) because during each run the pipeline must uncompress into temporary files, which serve as the input to [MAGMA](https://ctg.cncr.nl/software/magma).
+* If an input GWAS file is provided in the compressed format (gz / bz2 are supported), a temporary uncompressed copy will be stored in `<BASE_OUTPUT_DIR>/precomputation`. The uncompression might take a few minutes.
 
 Runtime examples:
 * `analysis_type=prioritization`: 3 specificity inputs (~450 annotations total), 40 GWAS takes ~ 1 hour using 80 parallel jobs (`-j 80` )
