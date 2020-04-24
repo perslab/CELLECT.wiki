@@ -2,6 +2,7 @@
 
 - [Technical notes](#technical-notes-on-the-workflow-regression-and-resource-usage): Technical notes on the workflow, regression and resource usage.
 - [Runtime](#runtime): runtime estimation.
+- [Citation](#citation): references and citation.
 
 ## Technical notes on the workflow, regression and resource usage
 
@@ -37,3 +38,10 @@ Runtime examples:
 * `analysis_type=prioritization`: 1 specificity inputs (~100 annotations total) takes ~ 0.5 hour using 10 parallel jobs (`-j 10`)
 * `analysis_type=conditional`: 1 specificity inputs (10 conditional annotations, with ~100 annotations in total) takes ~ 0.75 hour using 10 parallel jobs (`-j 10`)
 * `analysis_type=heritability`: 1 specificity inputs (~10 annotations total) takes ~ 1 hour using 10 parallel jobs (`-j 10` )
+
+
+## Citation
+If you use CELLECT-LDSC, please cite:
+- [Finucane (Nature Genetics, 2015): _Partitioning heritability by functional annotation using genome-wide association summary statistics_](https://www.nature.com/articles/ng.3404)
+- [Timshel (bioRxiv, 2020): _Mapping heritability of obesity by cell types_](https://www.biorxiv.org/content/10.1101/2020.01.27.920033v1)
+
