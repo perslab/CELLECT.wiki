@@ -2,6 +2,7 @@
 
 - [Technical notes](#technical-notes-on-the-workflow-regression-and-resource-usage): Technical notes on the workflow, regression and resource usage.
 - [Runtime](#runtime): runtime estimation.
+- [Citation](#citation): reference and citation
 
 ## Technical notes on the workflow, regression and resource usage
 
@@ -35,3 +36,9 @@ Runtime examples:
 * `analysis_type=prioritization`: 3 specificity inputs (~450 annotations total), 40 GWAS takes ~ 1 hour using 80 parallel jobs (`-j 80` )
 * `analysis_type=prioritization`: 1 specificity inputs, 10 GWAS (~450 annotations total) takes ~ 0.3 hour using 10 parallel jobs (`-j 10`)
 * `analysis_type=conditional`: 1 specificity inputs, 10 GWAS (10 conditional annotations, with ~450 annotations in total) takes ~ 0.5 hour using 10 parallel jobs (`-j 10`)
+
+
+## Citation
+If you use CELLECT-MAGMA, please cite:
+- [de Leeuw (PLoS Comput Biol, 2015): _MAGMA: Generalized gene-set analysis of GWAS data_](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1004219)
+- [Timshel (bioRxiv, 2020): _Mapping heritability of obesity by cell types_](https://www.biorxiv.org/content/10.1101/2020.01.27.920033v1)
