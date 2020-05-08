@@ -33,8 +33,8 @@ _Resource notes_: CPU intensive step. The computation time scales linearly with 
 * If an input GWAS file is provided in the compressed format (gz / bz2 are supported), a temporary uncompressed copy will be stored in `<BASE_OUTPUT_DIR>/precomputation`. The uncompression might take a few minutes.
 
 Runtime examples:
-* `analysis_type=prioritization`: 3 specificity inputs (~450 annotations total), 40 GWAS takes ~ 0.3 hour using 80 parallel jobs (`-j 80` )
-* `analysis_type=prioritization`: 1 specificity inputs, 10 GWAS (~450 annotations total) takes ~ 0.5 hour using 10 parallel jobs (`-j 10`)
+* `analysis_type=prioritization`: 3 specificity inputs (~450 annotations total), 40 GWAS takes ~ 0.5 hour using 80 parallel jobs (`-j 80` )
+* `analysis_type=prioritization`: 1 specificity inputs, 10 GWAS (~450 annotations total) takes ~ 0.2 hour using 10 parallel jobs (`-j 10`)
 * `analysis_type=conditional`: 1 specificity inputs, 10 GWAS (10 conditional annotations, with ~450 annotations in total) takes ~ 0.5 hour using 10 parallel jobs (`-j 10`)
 
 
