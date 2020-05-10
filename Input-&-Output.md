@@ -66,7 +66,7 @@ Additional columns are allowed but will be ignored.
 
 **`Bonus`**: For a collection of GWAS data repositories, see our [GWAS-datasets wikipage](https://github.com/perslab/CELLECT/wiki/GWAS-datasets).
 
-**`For the curious and technically minded`**: CELLECT uses gene coordinates from genome build GRCh37/hg19 when mapping SNPs to genes. Only genes in the specificity input that exists in the gene coordinate file will contribute to the cell-type prioritization (gene coordinate file; LDSC: `data/ldsc/gene_annotation.hsapiens_all_genes.GRCh37.ens_v91.LDSC_fmt.txt`; MAGMA `data/magma/gene_loc.NCBI37.3/NCBI37.3.gene.loc`).
+**`For the curious and technically minded`**: CELLECT uses gene coordinates from genome build GRCh37/hg19 when mapping SNPs to genes. Only genes in the specificity input that exists in the gene coordinate file will contribute to the cell-type prioritization: protein-coding autosomal genes. (Gene coordinate file:  `data/gene_coordinates.GRCh37.ensembl_v91.txt`).
 
 ### `WINDOW_DEFINITION`
 The `WINDOW_DEFINITION` parameters are used for mapping gene specificity values to SNPs.
