@@ -45,7 +45,7 @@ eso.save('example/specificity_input_matrix.csv.gz')
 
 ### `GWAS_SUMSTATS`: munged GWAS summary statistics
 
-File paths to **'munged'** GWAS summary statistic files. We recommend using the [`ldsc/mtag_munge.py`](https://github.com/pascaltimshel/ldsc/blob/master/mtag_munge.py) to munge GWAS summary statistics as it checks all the gotchas when processing the file. Internally CELLECT uses SNPs rsIDs, and not chromosomal coordinates, so it does not matter what genome build the GWAS was performed on. 
+File paths to **'munged'** GWAS summary statistic files. We recommend using the [`ldsc/mtag_munge.py`](https://github.com/pascaltimshel/ldsc/blob/master/mtag_munge.py) to munge GWAS summary statistics as it checks all the gotchas when processing the file. Internally CELLECT uses SNPs' rsIDs, and not chromosomal coordinates, so it does not matter what genome build the GWAS used. 
 
 See the [CELLECT-LDSC tutorial](https://github.com/perslab/CELLECT/wiki/CELLECT-LDSC-Tutorial) for an example of munging summary statistics. If you use the `mtag_munge.py` your munged GWAS file will comply with the file format.
 
