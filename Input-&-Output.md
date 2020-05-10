@@ -24,6 +24,7 @@ Path to the expression specificity input matrix containing the cell-types to ana
 - cell-type annotation header names must not contain special characters, spaces or double underscores
 - gene names must be in **Ensembl human** format.
 - gene column header name (i.e. first column) can be named anything.
+- the file can be uncompressed or compressed (gz/bz2 formats are supported). 
 
 | **gene** 			  | **Bladder.bladder_cell**  | ... | **Trachea.mesenchymal_cell** |
 |---------------------|---------------------------|-----|------------------------------|
@@ -50,7 +51,7 @@ File paths to **'munged'** GWAS summary statistic files. We recommend using the 
 See the [CELLECT-LDSC tutorial](https://github.com/perslab/CELLECT/wiki/CELLECT-LDSC-Tutorial) for an example of munging summary statistics. If you use the `mtag_munge.py` your munged GWAS file will comply with the file format.
 
 Files must be tab-separated with header (see below). 
-The files can be compressed (gz/bz2 formats are supported) or uncompressed. 
+The files can be uncompressed or compressed (gz/bz2 formats are supported). 
 
 For CELLECT-LDSC, the required columns are:
 - `SNP`: the unique SNP identifier (e.g. rsID number)
