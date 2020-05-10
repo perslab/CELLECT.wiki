@@ -43,24 +43,30 @@ eso.save('example/specificity_input_matrix.csv.gz')
 ```
 
 
-### `GWAS_SUMSTATS`: GWAS summary statistics
+### `GWAS_SUMSTATS`: munged GWAS summary statistics
 
-Munged summary statistics for a given trait. The respective files can be compressed (gz/bz2 formats are supported) or uncompressed. See the [CELLECT-LDSC tutorial](https://github.com/perslab/CELLECT/wiki/CELLECT-LDSC-Tutorial) for an example of munging summary statistics. For a collection of GWAS data repositories, see our [GWAS-datasets wikipage](https://github.com/perslab/CELLECT/wiki/GWAS-datasets).
+File paths to **'munged'** GWAS summary statistic files. We recommend using the [`ldsc/mtag_munge.py`](https://github.com/pascaltimshel/ldsc/blob/master/mtag_munge.py) to munge GWAS summary statistics as it checks all the gotchas when processing the file. Internally CELLECT uses SNPs rsIDs, and not chromosomal coordinates, so it does not matter what genome build the GWAS was performed on. 
 
-For CELLECT-LDSC, the following columns must be present in a GWAS file:
-<ul>
-<li>SNP</li>
-<li>N</li>
-<li>Z</li>
-</ul>
+See the [CELLECT-LDSC tutorial](https://github.com/perslab/CELLECT/wiki/CELLECT-LDSC-Tutorial) for an example of munging summary statistics. If you use the `mtag_munge.py` your munged GWAS file will comply with the file format.
 
-For CELLECT-MAGMA, the required columns are partially different:
-<ul>
-<li>SNP</li>
-<li>N</li>
-<li>PVAL</li>
-</ul>
+Files must be tab-separated with header (see below). 
+The files can be compressed (gz/bz2 formats are supported) or uncompressed. 
 
+For CELLECT-LDSC, the required columns are:
+- `SNP`: the unique SNP identifier (e.g. rsID number)
+- `N`: sample size (which may vary from SNP to SNP)
+- `Z`: the Z-score associated with the SNP effect sizes for the GWAS
+Additional columns are allowed but will be ignored.
+
+For CELLECT-MAGMA, the required columns are:
+- `SNP`: the unique SNP identifier (e.g. rsID number)
+- `N`: sample size (which may vary from SNP to SNP)
+- `PVAL`: the P-value associated with the SNP effect sizes for the GWAS
+Additional columns are allowed but will be ignored.
+
+**`Bonus`**: For a collection of GWAS data repositories, see our [GWAS-datasets wikipage](https://github.com/perslab/CELLECT/wiki/GWAS-datasets).
+
+**For the curious and technically minded**: CELLECT uses gene coordinates from genome build GRCh37/hg19 when mapping SNPs to genes. Genes from the specificity input not found in the gene coordinate file (LDSC: `data/ldsc/gene_annotation.hsapiens_all_genes.GRCh37.ens_v91.LDSC_fmt.txt`; MAGMA `data/magma/gene_loc.NCBI37.3/NCBI37.3.gene.loc`) will not contribute to the cell-type prioritization.
 
 ### `WINDOW_DEFINITION`
 The `WINDOW_DEFINITION` parameters are used for mapping gene specificity values to SNPs.
@@ -89,10 +95,10 @@ CELLECT-LDSC/
 |   |── heritability.csv
 |   └── heritability_intervals.csv
 ├── out
-│   |── prioritization
+│   |── prioritization
 |   |   |── <specificity_input_id>-__<gwas_id>.cell_type_results.txt
 |   |   └──....
-│   ├── conditional
+│   ├── conditional
 |   |   |── <specificity_input_id>-__<gwas_id>__CONDITIONAL__<conditional_celltype_annotation>.cell_type_results.txt
 |   |   └──....
 |   └── heritability
@@ -106,10 +112,10 @@ CELLECT-MAGMA/
 |   |── prioritization.csv
 |   └── conditional.csv
 ├── out
-│   |── prioritization
+│   |── prioritization
 |   |   |── <specificity_input_id>-__<gwas_id>.cell_type_results.txt
 |   |   └──....
-│   └── conditional
+│   └── conditional
 |       |── <specificity_input_id>-__<gwas_id>__CONDITIONAL__<conditional_celltype_annotation>.cell_type_results.txt
 |       └──....
 └── precomputation
@@ -181,4 +187,4 @@ Columns:
 
 For an example file see [heritability_intervals.csv](https://github.com/perslab/timshel-bmicelltypes/blob/master/results/cellect_ldsc/heritability_intervals.csv). For an example plot of the output file, see [fig_h2_annotation_intervals.pdf](https://github.com/perslab/timshel-bmicelltypes/blob/master/src/publication/figs/fig_h2_annotation_intervals.som.fdr_celltypes.BMI_UKBB_Loh2018-HEIGHT_UKBB_Loh2018-WHRadjBMI_UKBB_Loh2018.pdf)
 
-For details on the math and implementation of heritability estimation for 'annotation intervals', please see [LDSC Partitioned Heritability from Continuous Annotations wiki](https://github.com/bulik/ldsc/wiki/Partitioned-Heritability) and [Gazal, Nature Genetics 2017](https://www.nature.com/articles/ng.3954).  
+For details on the math and implementation of heritability estimation for 'annotation intervals', please see [LDSC Partitioned Heritability from Continuous Annotations wiki](https://github.com/bulik/ldsc/wiki/Partitioned-Heritability) and [Gazal, Nature Genetics 2017](https://www.nature.com/articles/ng.3954).
