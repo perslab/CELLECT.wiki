@@ -1,13 +1,13 @@
 
 # SNPs and genes
 
-**Q**: what genes are used to prioritize cell-types?
+**Q**: what genes are used to prioritize cell-types?  
 **A**: Only genes in the specificity input that exists in the gene coordinate file (`data/gene_coordinates.GRCh37.ensembl_v91.txt`) will contribute to the cell-type prioritization: these are **protein-coding autosomal genes**. 
 
-**Q**: what SNPs are used to prioritize cell-types?
+**Q**: what SNPs are used to prioritize cell-types?  
 **A**: When you munge the GWAS summary stat file with the `--merge-alleles` argument, it restricts your SNPs to SNPs contained in HapMap3. This is currently our recommended workflow. For the technical details on why HapMap3 SNPs are _recommended and sufficient_, see the supplementary material for the [S-LDSC paper](https://www.nature.com/articles/ng.3404) (Finucane, Nat. Gen 2015). For CELLECT-MAGMA you do not have to restrict to HapMap3 SNPs, but we encourage users to check how robust their cell-type prioritization results are to this SNP filtering.
 
-**Q**: Does it matter which genome build my GWAS input is from?
+**Q**: Does it matter which genome build my GWAS input is from?  
 **A**: No. Internally CELLECT uses SNPs' rsIDs, and not chromosomal coordinates, so it does not matter what genome build the GWAS summary stat file is from.
 
 
