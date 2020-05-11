@@ -10,6 +10,8 @@
 **Q**: Does it matter which genome build my GWAS input is from?  
 **A**: No. Internally CELLECT uses SNPs' rsIDs, and not chromosomal coordinates, so it does not matter what genome build the GWAS summary stat file is from.
 
+**Q**: Are SNPs located in the MHC region used for cell-type prioritization?  
+**A**: By default, no. CELLECT-LDSC does not support inclusion of signal from the MHC (see [this thread](https://groups.google.com/d/msg/ldsc_users/fEDtVvcm5oc/dRq6GswSAQAJ) for an explanation of why.) For CELLECT-MAGMA the MHC signal is excluded by default, but you can change this in the `config.yml` file.
 
 # Nomenclature
 
