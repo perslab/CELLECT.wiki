@@ -74,6 +74,7 @@ The `WINDOW_DEFINITION` parameters are used for mapping gene specificity values 
 
 - **`WINDOW_SIZE_KB`** (default): genes’ specificity values are assigned to SNPs utilizing a `WINDOW_SIZE_KB` kilobase (kb) windows of the genes’ transcribed regions.
 - **`WINDOW_LD_BASED`** (CELLECT-LDSC only): genes’ specificity values are assigned to SNPs utilizing a LD-based loci (`r=0.5`).
+
 For both window definitions, if a SNP overlaps with multiple genes within the window/loci, CELLECT assigns the maximum specificity value. CELLECT results are generally robust to changes in window definition and size.
 
 
