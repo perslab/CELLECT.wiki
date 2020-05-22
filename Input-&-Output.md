@@ -65,6 +65,9 @@ For CELLECT-MAGMA, the required columns are:
 - `PVAL`: the P-value associated with the SNP effect sizes for the GWAS
 Additional columns are allowed but will be ignored.
 
+
+**`Note on input GWAS`**: The ancestry of the population for the **input GWAS should be European**, as both LDSC and MAGMA use LD information from 1000 Genome Project individuals with European ancestry. In addition we advise against using GWAS summary stats that were performed on custom SNP-arrays (e.g. Metabo chip etc). This also includes GWAS meta-analysis that includes custom SNP-arrays. See the [S-LDSC paper](https://www.nature.com/articles/ng.3404) (Finucane, Nat. Gen 2015) supplementary materials for details.
+
 **`Bonus`**: For a collection of GWAS data repositories, see our [GWAS-datasets wikipage](https://github.com/perslab/CELLECT/wiki/GWAS-datasets).
 
 **`For the curious and technically minded`**: CELLECT uses gene coordinates from genome build GRCh37/hg19 when mapping SNPs to genes. Only genes in the specificity input that exists in the gene coordinate file will contribute to the cell-type prioritization: protein-coding autosomal genes. (Gene coordinate file:  `data/shared/gene_coordinates.GRCh37.ensembl_v91.txt`).
