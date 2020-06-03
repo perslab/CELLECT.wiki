@@ -23,7 +23,7 @@ Path to the expression specificity input matrix containing the cell-types to ana
 - tabular file (csv delimiter). Genes in the first column and cell-type annotations in the subsequent columns
 - cell-type annotation header names must not contain special characters, spaces or double underscores
 - gene names must be in **Ensembl human** format.
-- gene column header name (i.e. first column) can be named anything.
+- gene column header name (i.e. first column) should be named **gene** as seen in the example below.
 - the file can be uncompressed or compressed (gz/bz2 formats are supported). 
 
 | **gene** 			  | **Bladder.bladder_cell**  | ... | **Trachea.mesenchymal_cell** |
