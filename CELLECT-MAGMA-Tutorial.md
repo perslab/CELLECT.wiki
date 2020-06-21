@@ -35,7 +35,7 @@ python ldsc/mtag_munge.py \
 # ---------------------- STEP 3: run CELLECT-MAGMA ----------------- #
 conda activate <env_with_snakemake>
 
-snakemake --use-conda -j -s cellect-magma.snakefile --configfile example/config_example.yml
+snakemake --use-conda -j -s cellect-magma.snakefile --configfile config.yml
 ```
 
 
@@ -62,14 +62,14 @@ conda activate <env_with_snakemake>
 Then run the workflow:
 
 ```
-snakemake --use-conda -j -s cellect-magma.snakefile --configfile example/config_example.yml
+snakemake --use-conda -j -s cellect-magma.snakefile --configfile config.yml
 ```
 
 
 The first time you run the workflow, snakemake will download and install local conda environments in `./.snakemake`. These environments ensure that all dependencies are correctly installed. CELLECT-MAGMA is unlikely to work without the `--use-conda` flag.
 
 
-The above command is configured to output results in `./CELLECT-EXAMPLE`. To change this open the `example/config_example.yml` file and edit the `BASE_OUTPUT_DIR` to specify the output directory.
+The above command is configured to output results in `./CELLECT-EXAMPLE`. To change this open the `config.yml` file and edit the `BASE_OUTPUT_DIR` to specify the output directory.
 
 The config file is preconfigured to prioritize the two CELLEX specificity inputs for each of the two GWAS datasets we just downloaded.
 
