@@ -13,21 +13,21 @@ snakemake --use-conda -j -s cellect-genes.snakefile --configfile config.yml
 
 ### CELLECT GENES
 
-Note that the remaining commands in the CELLECT-GENES workflow are also identical to those of CELLECT-MAGMA, except for substituting `cellect-genes.snakefile` for `cellect-genes.snakefile`. 
+Note that the remaining commands in the CELLECT-GENES workflow are also identical to those of CELLECT-MAGMA, except for substituting `cellect-genes.snakefile` for `cellect-magma.snakefile`. 
 
-Remember, running CELLECT-LDSC requires having the snakemake library available (e.g. activate an environment with snakemake installed:) 
+Remember, running CELLECT-GENES requires having the snakemake library available (e.g. activate an environment with snakemake installed).
 
 The first time you run the workflow, snakemake will download and install local conda environments in `./.snakemake`. These environments ensure that all dependencies are correctly installed. CELLECT-GENES is unlikely to work without the `--use-conda` flag.
 
 The above command is configured to output results in `./CELLECT-EXAMPLE`. To change this open the `config.yml` file and edit the `BASE_OUTPUT_DIR` to specify the output directory.
 
-CELLECT-GENES is set to output the genes that are both among the 1000 lowest MAGMA p-values and whose high cell-type specificity is over the 90th percentile for a given cell type. These two cutoffs can be changed by editing the `N_GENES_MAGMA` and `PERCENTILE_CUTOFF_ESMU` parameters, respectively, in the `config.yml` file.
+CELLECT-GENES is set to output the genes that are both among the 1000 lowest MAGMA p-values and whose high cell-type specificity is over the 90th percentile for a given cell type. These two cutoffs can be changed by editing the `N_GENES_MAGMA` and `PERCENTILE_CUTOFF_ESMU` parameters in the `config.yml` file.
 
 The config file is preconfigured to prioritize the two CELLEX specificity inputs for each of the two GWAS datasets we just downloaded. 
 
 Running the workflow should take 5-15 minutes depending on the available number of cores on your system. Here we run the workflow using all available cores on the computer (`-j`). If you wish to use only 4 cores, just pass the `-j 4` flag.
 
-CELLECT-GENES uses the MAGMA workflow to generate gene p-values. If the MAGMA workflow has already been run, CELLECT-GENES will detect up-to-date output files and skip unnecessary processes.
+CELLECT-GENES uses the MAGMA workflow to generate gene p-values. If the MAGMA workflow has already been run, CELLECT-GENES will detect up-to-date output files and skip any already done processes.
 
 ## Output files
 
