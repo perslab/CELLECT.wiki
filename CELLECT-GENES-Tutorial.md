@@ -27,7 +27,7 @@ The config file is preconfigured to prioritize the two CELLEX specificity inputs
 
 Running the workflow should take 5-15 minutes depending on the available number of cores on your system. Here we run the workflow using all available cores on the computer (`-j`). If you wish to use only 4 cores, just pass the `-j 4` flag.
 
-CELLECT-GENES uses the MAGMA workflow to generate gene p-values. If the MAGMA workflow has already been run, CELLECT-GENES will detect up-to-date output files and skip unnecessary re-runs.
+CELLECT-GENES uses the MAGMA workflow to generate gene p-values. If the MAGMA workflow has already been run, CELLECT-GENES will detect up-to-date output files and skip unnecessary processes.
 
 ## Output files
 
