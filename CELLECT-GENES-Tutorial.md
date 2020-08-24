@@ -4,8 +4,10 @@ This tutorial will take you through running CELLECT-LDSC on two GWAS summary sta
 ### Tl;dr
 ```bash
 cd ~/CELLECT
-```
+
 # ---------------------- STEP 1: CELLECT-MAGMA preprocessing ----------------- #
+```
+
 Run steps 0-2 of the [CELLECT-MAGMA Tutorial](https://github.com/perslab/CELLECT/wiki/CELLECT-MAGMA-Tutorial)
 
 ```bash
