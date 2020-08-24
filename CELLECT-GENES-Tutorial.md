@@ -11,21 +11,9 @@ conda activate <env_with_snakemake>
 snakemake --use-conda -j -s cellect-genes.snakefile --configfile config.yml
 ```
 
-### Generate cell type gene lists using CELLECT-GENES
-
-The remainder of the commands in the CELLECT GENES workflow are also identical to those of CELLECT-MAGMA, except for substituting `cellect-genes.snakefile` for `cellect-genes.snakefile`.
+Note that the commands in the CELLECT GENES workflow are also identical to those of CELLECT-MAGMA, except for substituting `cellect-genes.snakefile` for `cellect-genes.snakefile`.
 
 Remember, running CELLECT-LDSC requires having the snakemake library available (e.g. activate an environment with snakemake installed:) 
-
-```
-conda activate <env_with_snakemake>
-``` 
-
-Then run the workflow:
-
-```
-snakemake --use-conda -j -s cellect-genes.snakefile --configfile config.yml
-```
 
 The first time you run the workflow, snakemake will download and install local conda environments in `./.snakemake`. These environments ensure that all dependencies are correctly installed. CELLECT-GENES is unlikely to work without the `--use-conda` flag.
 
