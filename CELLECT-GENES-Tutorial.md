@@ -1,29 +1,21 @@
-This tutorial will take you through running CELLECT-LDSC on two GWAS summary stats and two example expression specificity inputs. 
+This tutorial will take you through running CELLECT-GENES on two GWAS summary stats and two example expression specificity inputs.
 
 
 ### Tl;dr
-```bash
-cd ~/CELLECT
 
-# ---------------------- STEP 1: CELLECT-MAGMA preprocessing ----------------- #
-```
-
-Run steps 0-2 of the [CELLECT-MAGMA Tutorial](https://github.com/perslab/CELLECT/wiki/CELLECT-MAGMA-Tutorial)
+Run steps 0-2 of the [CELLECT-MAGMA Tutorial](https://github.com/perslab/CELLECT/wiki/CELLECT-MAGMA-Tutorial), then
 
 ```bash
-# ---------------------- STEP 2: Generate cell type gene lists using CELLECT-GENES ----------------- #
 conda activate <env_with_snakemake>
 
 snakemake --use-conda -j -s cellect-genes.snakefile --configfile config.yml
 ```
 
-### Step 1: CELLECT-MAGMA preprocessing
+### Generate cell type gene lists using CELLECT-GENES
 
-CELLECT-GENES is an extension of the CELLECT-MAGMA workflow (see the [CELLECT-MAGMA Tutorial](https://github.com/perslab/CELLECT/wiki/CELLECT-MAGMA-Tutorial)). Hence the first step is to run steps 0-2 of the CELLECT-MAGMA workflow.
+The remainder of the commands in the CELLECT GENES workflow are also identical to those of CELLECT-MAGMA, except for substituting `cellect-genes.snakefile` for `cellect-genes.snakefile`.
 
-### Step 2: Generate cell type gene lists using CELLECT-GENES
-
-Now we will run the workflow. Remember, running CELLECT-LDSC requires having the snakemake library available (e.g. activate an environment with snakemake installed:) 
+Remember, running CELLECT-LDSC requires having the snakemake library available (e.g. activate an environment with snakemake installed:) 
 
 ```
 conda activate <env_with_snakemake>
@@ -39,7 +31,9 @@ The first time you run the workflow, snakemake will download and install local c
 
 The above command is configured to output results in `./CELLECT-EXAMPLE`. To change this open the `config.yml` file and edit the `BASE_OUTPUT_DIR` to specify the output directory.
 
-The config file is preconfigured to prioritize the two CELLEX specificity inputs for each of the two GWAS datasets we just downloaded.
+CELLECT-GENES is set to output the genes that are both among the 1000 lowest MAGMA p-values and whose high cell-type specificity is over the 90th percentile for a given cell type. These two cutoffs can be changed by editing the `N_GENES_MAGMA` and `PERCENTILE_CUTOFF_ESMU` parameters, respectively, in the `config.yml` file.
+
+The config file is preconfigured to prioritize the two CELLEX specificity inputs for each of the two GWAS datasets we just downloaded. 
 
 Running the workflow should take 5-15 minutes depending on the available number of cores on your system. Here we run the workflow using all available cores on the computer (`-j`). If you wish to use only 4 cores, just pass the `-j 4` flag.
 
@@ -74,4 +68,5 @@ BMI_Yengo2018,mousebrain-test,ACBG,ENSG00000134571,,91.22350316102641,99.1739857
 BMI_Yengo2018,mousebrain-test,ACBG,ENSG00000166278,,90.25660096690218,94.97595148473442,0.7882092363983719,2.5939e-12
 
 
-See [CELLECT GENES Docs](https://github.com/perslab/CELLECT/wiki/CELLECT-GENES-Docs) for a full description for the output files.
+
+See [Input & Output](https://github.com/perslab/CELLECT/wiki/Input-&-Output) for a full description for the output files and [CELLECT MAGMA Docs](https://github.com/perslab/CELLECT/wiki/CELLECT-MAGMA-Docs) for technical notes.
