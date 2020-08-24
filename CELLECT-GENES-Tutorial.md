@@ -13,7 +13,7 @@ snakemake --use-conda -j -s cellect-genes.snakefile --configfile config.yml
 
 ### CELLECT GENES
 
-Note that the commands in the CELLECT-GENES workflow are also identical to those of CELLECT-MAGMA, except for substituting `cellect-genes.snakefile` for `cellect-genes.snakefile`. 
+Note that the remaining commands in the CELLECT-GENES workflow are also identical to those of CELLECT-MAGMA, except for substituting `cellect-genes.snakefile` for `cellect-genes.snakefile`. 
 
 Remember, running CELLECT-LDSC requires having the snakemake library available (e.g. activate an environment with snakemake installed:) 
 
