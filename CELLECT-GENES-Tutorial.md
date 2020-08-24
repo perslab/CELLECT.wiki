@@ -11,9 +11,9 @@ conda activate <env_with_snakemake>
 snakemake --use-conda -j -s cellect-genes.snakefile --configfile config.yml
 ```
 
-### CELLECT GENES detail
+### CELLECT GENES
 
-Note that the commands in the CELLECT GENES workflow are also identical to those of CELLECT-MAGMA, except for substituting `cellect-genes.snakefile` for `cellect-genes.snakefile`.
+Note that the commands in the CELLECT-GENES workflow are also identical to those of CELLECT-MAGMA, except for substituting `cellect-genes.snakefile` for `cellect-genes.snakefile`. 
 
 Remember, running CELLECT-LDSC requires having the snakemake library available (e.g. activate an environment with snakemake installed:) 
 
@@ -26,6 +26,8 @@ CELLECT-GENES is set to output the genes that are both among the 1000 lowest MAG
 The config file is preconfigured to prioritize the two CELLEX specificity inputs for each of the two GWAS datasets we just downloaded. 
 
 Running the workflow should take 5-15 minutes depending on the available number of cores on your system. Here we run the workflow using all available cores on the computer (`-j`). If you wish to use only 4 cores, just pass the `-j 4` flag.
+
+CELLECT-GENES uses the MAGMA workflow to generate gene p-values. If the MAGMA workflow has already been run, CELLECT-GENES will detect up-to-date output files and skip unnecessary re-runs.
 
 ## Output files
 
