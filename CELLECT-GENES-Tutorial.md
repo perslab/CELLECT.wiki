@@ -33,10 +33,11 @@ CELLECT-GENES uses the MAGMA workflow to generate gene p-values. If the MAGMA wo
 
 In `./CELLECT-EXAMPLE/CELLECT-GENES/results/effector_genes.csv` you will see the following output:
 
+```bash
 gwas,specificity_id,annotation,gene_ensembl,gene_symbol,esmu_percentile,magma_gene_percentile,esmu,magma_gene_pval
 BMI_Yengo2018,mousebrain-test,ABC,ENSG00000163435,ELF3,99.15,98.23,0.98,9.6317e-17
 BMI_Yengo2018,mousebrain-test,ABC,ENSG00000162366,PDZK1IP1,98.72,98.38,0.97,2.8349999999999995e-17
 BMI_Yengo2018,mousebrain-test,ABC,ENSG00000173281,PPP1R3B,97.65,99.33,0.95,3.153099999999999e-27
-
+```
 
 See [Input & Output](https://github.com/perslab/CELLECT/wiki/Input-&-Output) for a full description for the output files and [CELLECT MAGMA Docs](https://github.com/perslab/CELLECT/wiki/CELLECT-MAGMA-Docs) for technical notes.
