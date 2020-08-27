@@ -3,7 +3,9 @@ This tutorial will take you through running CELLECT-GENES on two GWAS summary st
 
 ### Tl;dr
 
-Complete steps 0 and 1 of the [CELLECT-MAGMA Tutorial](https://github.com/perslab/CELLECT/wiki/CELLECT-MAGMA-Tutorial), then
+**Preparation**: First you need to download and munge your GWAS. Do this by following steps 0 and 1 of the [CELLECT-LDSC Tutorial](https://github.com/perslab/CELLECT/wiki/CELLECT-LDSC-Tutorial#step-0-create-conda-environment-for-munging)
+
+**Run**:
 
 ```bash
 conda activate <env_with_snakemake>
