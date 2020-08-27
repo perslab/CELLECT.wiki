@@ -2,14 +2,13 @@ This tutorial will take you through running CELLECT-GENES on two GWAS summary st
 
 ### About CELLECT-GENES
 
-CELLECT-GENES is XXX
+CELLECT-GENES is a workflow to identify genes 'driving' the prioritization of cell-types. These genes are found by intersecting the top specifically expressed genes with genes enriched for genetic signal.
 
 ### Tl;dr
 
 **Preparation**: First you need to download and munge your GWAS. Do this by following steps 0 and 1 of the [CELLECT-LDSC Tutorial](https://github.com/perslab/CELLECT/wiki/CELLECT-LDSC-Tutorial#step-0-create-conda-environment-for-munging)
 
 **Run**:
-
 ```bash
 conda activate <env_with_snakemake>
 
@@ -44,5 +43,7 @@ BMI_Yengo2018,mousebrain-test,ABC,ENSG00000163435,ELF3,99.15,98.23,0.98,9.6317e-
 BMI_Yengo2018,mousebrain-test,ABC,ENSG00000162366,PDZK1IP1,98.72,98.38,0.97,2.8349999999999995e-17
 BMI_Yengo2018,mousebrain-test,ABC,ENSG00000173281,PPP1R3B,97.65,99.33,0.95,3.153099999999999e-27
 ```
+
+**TODO: EXPLAIN HOW THE OUTPUT FILE CAN BE USED TO FIND RELEVANT GENES FOR A CELL-TYPE**
 
 See [Input & Output](https://github.com/perslab/CELLECT/wiki/Input-&-Output) for a full description for the output files and [CELLECT MAGMA Docs](https://github.com/perslab/CELLECT/wiki/CELLECT-MAGMA-Docs) for technical notes.
