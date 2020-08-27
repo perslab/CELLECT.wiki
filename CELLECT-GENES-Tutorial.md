@@ -1,5 +1,8 @@
 This tutorial will take you through running CELLECT-GENES on two GWAS summary stats and two example expression specificity inputs.
 
+### About CELLECT-GENES
+
+CELLECT-GENES is XXX
 
 ### Tl;dr
 
@@ -13,7 +16,7 @@ conda activate <env_with_snakemake>
 snakemake --use-conda -j -s cellect-genes.snakefile --configfile config.yml
 ```
 
-### CELLECT GENES
+### CELLECT-GENES
 
 Note that the remaining commands in the CELLECT-GENES workflow are also identical to those of CELLECT-MAGMA, except for substituting `cellect-genes.snakefile` for `cellect-magma.snakefile`. 
 
@@ -31,7 +34,7 @@ Running the workflow should take 5-15 minutes depending on the available number 
 
 CELLECT-GENES uses the MAGMA workflow to generate gene p-values. If the MAGMA workflow has already been run, CELLECT-GENES will detect and use existing up-to-date outputs.
 
-## Output files
+### Output files
 
 In `./CELLECT-EXAMPLE/CELLECT-GENES/results/effector_genes.csv` you will see the following output:
 
