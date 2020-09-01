@@ -3,8 +3,8 @@
 
 CELLECT-GENES is a workflow to identify genes 'driving' the prioritization of cell types. These genes are found by intersecting the top specifically expressed genes with genes enriched for genetic signal. 
 
+For example, after using CELLECT-LDSC or CELLECT-MAGMA to prioritize cell types for rheumatoid arthritis GWAS signal, the researcher can run CELLECT-GENES to identify the genes that are highly specific to a cell type and drive its genetic prioritization. These genes can then be used for the next steps of the study.
 
-**TODO @JON: can you add more text here?**
 
 ### CELLECT-GENES tutorial
 
@@ -56,23 +56,20 @@ BMI_Yengo2018,mousebrain-test,ABC,ENSG00000162366,PDZK1IP1,98.72,98.38,0.97,2.83
 BMI_Yengo2018,mousebrain-test,ABC,ENSG00000173281,PPP1R3B,97.65,99.33,0.95,3.153099999999999e-27
 ```
 
-As an example, a single cell study of the airway epithelium uses CELLECT-LDSC or CELLECT-MAGMA to prioritize cell types for cystic fibrosis GWAS signal. After prioritizing cell types, the researchers run CELLECT-GENES to pinpoint the genes driving the genetic signal in a given cell type by filtering the `effector_genes.csv` table by `annotation`. Alternatively, to find the cell types in which a high-signal gene was expressed most specifically, they can filter the table by the `gene_ensembl` or `gene_symbol` column.
-
-**TODO @JON: EXPLAIN Columns**
+To pinpoint the genes driving the genetic signal in specific cell types, open the table in a spreadsheet editor and filter the `effector_genes.csv` table by `annotation`. Alternatively, to find the cell types in which a high-signal gene was highly specifically expressed, filter the table by the `gene_ensembl` or `gene_symbol` column. 
 
 **`effector_genes.csv` columns**:
 - `gwas`: GWAS study ID (specified in the config file)
 - `specificity_id`: expression specificity dataset ID (specified in the config file)
 - `annotation`: annotation ID (cell-type or tissue)
-- `gene_ensembl`: 
-- `gene_symbol`: 
-- `esmu_percentile`:
-- `magma_gene_percentile`:
-- `esmu`:
+- `gene_ensembl`: gene ensembl id.
+- `gene_symbol`: gene symbol 
+- `esmu_percentile`: gene ESmu percentile among genes specifically expressed (non-zero ESmu) in the `annotation` cell type.
+- `magma_gene_percentile`: gene p-value percentile for genetic enrichment with respect to `gwas` (does not depend on cell type).
+- `esmu`: gene expression specificity with respect to `annotation` cell type. 
 - `magma_gene_pval`: p-value for the positive association between trait heritability and cell-type annotation values. More formally, it is the p-value from a one-sided test that `beta > 0` 
 
-
-** TODO @Timshel CONFIRM
+** TODO @Timshel CONFIRM **
 
 See [Input & Output](https://github.com/perslab/CELLECT/wiki/Input-&-Output) for a description for additional output files and [CELLECT MAGMA Docs](https://github.com/perslab/CELLECT/wiki/CELLECT-MAGMA-Docs) for technical notes on how gene-level P-values are generated.
 
