@@ -44,9 +44,6 @@ For each cell type, CELLECT-GENES outputs the set of genes that are both among t
 `Bonus info`: CELLECT-GENES uses the CELLECT-MAGMA workflow to generate gene-level p-values. If the MAGMA workflow has already been run, CELLECT-GENES will detect and use existing up-to-date outputs. 
 
 
-** TODO: currently snakemake always runs the entire workflow from scratch
-
-
 In `./CELLECT-EXAMPLE/CELLECT-GENES/results/effector_genes.csv` you will see the following output:
 
 ```bash
