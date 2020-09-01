@@ -5,6 +5,7 @@ CELLECT-GENES is a workflow to identify genes 'driving' the prioritization of ce
 
 For example, after using CELLECT-LDSC or CELLECT-MAGMA to prioritize cell types for rheumatoid arthritis GWAS signal, the researcher can run CELLECT-GENES to identify the genes that are highly specific to a cell type and drive its genetic prioritization. These genes can then be used for the next steps of the study.
 
+**`NB`**: CELLECT-GENES requires specificity input from [CELLEX](https://github.com/perslab/CELLEX). For information on expression specificity and ESmu, please see the CELLEX documentation and [Timshel (bioRxiv, 2020)](https://www.biorxiv.org/content/10.1101/2020.01.27.920033v1).
 
 ### CELLECT-GENES tutorial
 
@@ -59,14 +60,13 @@ To pinpoint the genes driving the genetic signal in specific cell types, open th
 - `gwas`: GWAS study ID (specified in the config file)
 - `specificity_id`: expression specificity dataset ID (specified in the config file)
 - `annotation`: annotation ID (cell-type or tissue)
-- `gene_ensembl`: gene ensembl id.
+- `gene_ensembl`: gene Ensembl id.
 - `gene_symbol`: gene symbol 
-- `esmu_percentile`: gene ESmu percentile among genes specifically expressed (non-zero ESmu) in the `annotation` cell type.
+- `esmu_percentile`: gene expression specificity percentile among genes specifically expressed (non-zero ESmu) in the `annotation` cell type.
 - `magma_gene_percentile`: gene p-value percentile for genetic enrichment with respect to `gwas` (does not depend on cell type).
-- `esmu`: gene expression specificity with respect to `annotation` cell type. 
-- `magma_gene_pval`: p-value for the positive association between trait heritability and cell-type annotation values. More formally, it is the p-value from a one-sided test that `beta > 0` 
+- `esmu`: gene expression specificity with respect to `annotation` cell type.
+- `magma_gene_pval`: p-value for the positive association between a trait and a gene (does not depend on cell type). (Put simply, MAGMA aggregates SNP-level statistics to gene-level statistics while accounting for linkage disequilibrium). For details on how the gene-level P-value is calculated see [CELLECT MAGMA Docs](https://github.com/perslab/CELLECT/wiki/CELLECT-MAGMA-Docs) as well as the [MAGMA website](https://ctg.cncr.nl/software/magma). 
 
-** TODO @Timshel CONFIRM **
 
-See [Input & Output](https://github.com/perslab/CELLECT/wiki/Input-&-Output) for a description for additional output files and [CELLECT MAGMA Docs](https://github.com/perslab/CELLECT/wiki/CELLECT-MAGMA-Docs) for technical notes on how gene-level P-values are generated.
+See [Input & Output](https://github.com/perslab/CELLECT/wiki/Input-&-Output) for a description for additional output files.
 
