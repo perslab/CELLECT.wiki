@@ -1,18 +1,21 @@
-This tutorial will take you through running CELLECT-GENES on two GWAS summary stats and two example expression specificity inputs.
 
 ### About CELLECT-GENES
 
 CELLECT-GENES is a workflow to identify genes 'driving' the prioritization of cell-types. These genes are found by intersecting the top specifically expressed genes with genes enriched for genetic signal. 
 
-### Tl;dr
+**TODO @JON: can you add more text here?**
+
+### CELLECT-GENES tutorial
+
+This tutorial will take you through running CELLECT-GENES on two GWAS summary stats and two example expression specificity inputs.
+
+#### Tl;dr
 
 ```bash
 1) download and munge GWAS summary stats (see CELLECT-LDSC Tutorial)
 2) conda activate <env_with_snakemake>
 3) snakemake --use-conda -j -s cellect-genes.snakefile --configfile config.yml
 ```
-
-### CELLECT-GENES
 
 #### 1. Preparation
 Download and munge GWAS summary stats (see step 0 and 1 in [CELLECT-LDSC Tutorial](https://github.com/perslab/CELLECT/wiki/CELLECT-LDSC-Tutorial#step-0-create-conda-environment-for-munging))
