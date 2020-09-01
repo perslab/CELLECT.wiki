@@ -38,12 +38,11 @@ Running the workflow should take 5-15 minutes depending on the available number 
 
 **`NB`**: Running CELLECT-GENES requires having the snakemake available in your environment. So make sure you activate an environment with snakemake installed before running the command.
 
+**`Bonus info`**: CELLECT-GENES uses the CELLECT-MAGMA workflow to generate gene-level p-values. If the MAGMA workflow has already been run, CELLECT-GENES will detect and use existing up-to-date outputs. 
+
 #### 3. Output
 
 For each cell type, CELLECT-GENES outputs the set of genes that are both among the 1000 lowest MAGMA p-values and over the 90th percentile of cell type specific genes. These two cutoffs can be changed by editing the `N_GENES_MAGMA` and `PERCENTILE_CUTOFF_ESMU` parameters in the `config.yml` file.
-
-`Bonus info`: CELLECT-GENES uses the CELLECT-MAGMA workflow to generate gene-level p-values. If the MAGMA workflow has already been run, CELLECT-GENES will detect and use existing up-to-date outputs. 
-
 
 In `./CELLECT-EXAMPLE/CELLECT-GENES/results/effector_genes.csv` you will see the following output:
 
