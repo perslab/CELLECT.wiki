@@ -1,7 +1,7 @@
 
 ### About CELLECT-GENES
 
-CELLECT-GENES is a workflow to identify genes 'driving' the prioritization of cell-types. These genes are found by intersecting the top specifically expressed genes with genes enriched for genetic signal. 
+CELLECT-GENES is a workflow to identify genes 'driving' the prioritization of cell types. These genes are found by intersecting the top specifically expressed genes with genes enriched for genetic signal. 
 
 **TODO @JON: can you add more text here?**
 
