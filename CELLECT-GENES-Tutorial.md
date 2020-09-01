@@ -3,6 +3,7 @@
 
 CELLECT-GENES is a workflow to identify genes 'driving' the prioritization of cell types. These genes are found by intersecting the top specifically expressed genes with genes enriched for genetic signal. 
 
+
 **TODO @JON: can you add more text here?**
 
 ### CELLECT-GENES tutorial
@@ -40,7 +41,8 @@ Running the workflow should take 5-15 minutes depending on the available number 
 
 For each cell type, CELLECT-GENES outputs the set of genes that are both among the 1000 lowest MAGMA p-values and over the 90th percentile of cell type specific genes. These two cutoffs can be changed by editing the `N_GENES_MAGMA` and `PERCENTILE_CUTOFF_ESMU` parameters in the `config.yml` file.
 
-`Bonus info`: CELLECT-GENES uses the CELLECT-MAGMA workflow to generate gene-level p-values. If the MAGMA workflow has already been run, CELLECT-GENES will detect and use existing up-to-date outputs.
+`Bonus info`: CELLECT-GENES uses the CELLECT-MAGMA workflow to generate gene-level p-values. If the MAGMA workflow has already been run, CELLECT-GENES will detect and use existing up-to-date outputs. 
+** TODO: currently snakemake always runs the entire workflow from scratch
 
 
 In `./CELLECT-EXAMPLE/CELLECT-GENES/results/effector_genes.csv` you will see the following output:
@@ -52,7 +54,7 @@ BMI_Yengo2018,mousebrain-test,ABC,ENSG00000162366,PDZK1IP1,98.72,98.38,0.97,2.83
 BMI_Yengo2018,mousebrain-test,ABC,ENSG00000173281,PPP1R3B,97.65,99.33,0.95,3.153099999999999e-27
 ```
 
-**TODO @JON: EXPLAIN HOW THE OUTPUT FILE CAN BE USED TO FIND RELEVANT GENES FOR A CELL-TYPE**
+As an example, a single cell study of the airway epithelium uses CELLECT-LDSC or CELLECT-MAGMA to prioritize cell types for cystic fibrosis GWAS signal. After prioritizing cell types, the researchers run CELLECT-GENES to pinpoint the genes driving the genetic signal in a given cell type by filtering the `effector_genes.csv` table by `annotation`. Alternatively, to find the cell types in which a high-signal gene was expressed most specifically, they can filter the table by the `gene_ensembl` or `gene_symbol` column.
 
 **TODO @JON: EXPLAIN Columns**
 
@@ -60,10 +62,13 @@ BMI_Yengo2018,mousebrain-test,ABC,ENSG00000173281,PPP1R3B,97.65,99.33,0.95,3.153
 - `gwas`: GWAS study ID (specified in the config file)
 - `specificity_id`: expression specificity dataset ID (specified in the config file)
 - `annotation`: annotation ID (cell-type or tissue)
-- `beta`: regression effect size estimate for given annotation. This represents the change in per-SNP heritability due to the given cell type annotation, beyond what is explained by the set of all genes and baseline model
-- `beta_se`: standard error for the regression coefficient
-- `pvalue`: p-value for the positive association between trait heritability and cell-type annotation values. More formally, it is the p-value from a one-sided test that `beta > 0`
-
+- `gene_ensembl`: 
+- `gene_symbol`: 
+- `esmu_percentile`:
+- `magma_gene_percentile`:
+- `esmu`:
+- `magma_gene_pval`: p-value for the positive association between trait heritability and cell-type annotation values. More formally, it is the p-value from a one-sided test that `beta > 0` 
+** TODO @Timshel CONFIRM
 
 See [Input & Output](https://github.com/perslab/CELLECT/wiki/Input-&-Output) for a description for additional output files and [CELLECT MAGMA Docs](https://github.com/perslab/CELLECT/wiki/CELLECT-MAGMA-Docs) for technical notes on how gene-level P-values are generated.
 
