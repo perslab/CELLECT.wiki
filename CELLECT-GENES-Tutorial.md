@@ -42,7 +42,7 @@ Running the workflow should take 5-15 minutes depending on the available number 
 
 #### 3. Output
 
-For each cell type, CELLECT-GENES outputs the set of genes that are both among the 1000 lowest MAGMA p-values and over the 90th percentile of cell type specific genes. Note that these threshold values have been set heuristically, and may in future be determined using more sophisticated methods. The cutoffs can be changed by editing the `N_GENES_MAGMA` and `PERCENTILE_CUTOFF_ESMU` parameters in the `config.yml` file.
+For each cell type, CELLECT-GENES outputs the set of genes that are both among the 1000 lowest MAGMA p-values and over the 90th percentile of cell type specific genes. *Note that these threshold values have been set heuristically, and may in future be determined using more sophisticated methods.* The cutoffs can be changed by editing the `N_GENES_MAGMA` and `PERCENTILE_CUTOFF_ESMU` parameters in the `config.yml` file.
 
 In `./CELLECT-EXAMPLE/CELLECT-GENES/results/effector_genes.csv` you will see the following output:
 
