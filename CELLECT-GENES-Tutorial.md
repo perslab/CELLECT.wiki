@@ -3,13 +3,13 @@
 
 CELLECT-GENES is a workflow to identify genes 'driving' the prioritization of cell types. These genes are found by intersecting the top specifically expressed genes with genes enriched for genetic signal. 
 
-For example, after using CELLECT-LDSC or CELLECT-MAGMA to prioritize cell types for rheumatoid arthritis GWAS signal, the researcher can run CELLECT-GENES to identify the genes that are highly specific to a cell type and drive its genetic prioritization. These genes can then be used for the next steps of the study.
-
-**`NB`**: CELLECT-GENES requires specificity input from [CELLEX](https://github.com/perslab/CELLEX). For information on expression specificity and ESmu, please see the CELLEX documentation and [Timshel (bioRxiv, 2020)](https://www.biorxiv.org/content/10.1101/2020.01.27.920033v1).
+**Example usage**: You've used CELLECT-LDSC or CELLECT-MAGMA to prioritize cell types for a GWAS of some horrible disease you've studied for years, but still quite don't understand. CELLECT helped you find relevant cell types to study, but you now you want to identify the genes that drive the genetic enrichment of prioritized cell types, so you can run back in the lab and do more experiments. If this is you, CELLECT-GENES will be your friend.
 
 ### CELLECT-GENES tutorial
 
 This tutorial will take you through running CELLECT-GENES on two GWAS summary stats and two example expression specificity inputs.
+
+**`NB`**: CELLECT-GENES requires specificity input from [CELLEX](https://github.com/perslab/CELLEX). For information on expression specificity and ESmu, please see the CELLEX documentation and [Timshel (bioRxiv, 2020)](https://www.biorxiv.org/content/10.1101/2020.01.27.920033v1).
 
 #### Tl;dr
 
@@ -36,7 +36,7 @@ The above command is configured to output results in `./CELLECT-EXAMPLE`. To cha
 
 Running the workflow should take 5-15 minutes depending on the available number of cores on your system. Here we run the workflow using all available cores on the computer (`-j`). If you wish to use only 4 cores, just pass the `-j 4` flag.
 
-`Bonus info`: Running CELLECT-GENES requires having the snakemake available in your environment. So make sure you activate an environment with snakemake installed before running the command.
+**`NB`**: Running CELLECT-GENES requires having the snakemake available in your environment. So make sure you activate an environment with snakemake installed before running the command.
 
 #### 3. Output
 
