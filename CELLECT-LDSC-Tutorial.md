@@ -90,14 +90,15 @@ python ldsc/mtag_munge.py \
 
 
 ***
-**Bonus info 1**: you will essentially get the same results if using `ldsc/munge_sumstats.py` (just using `--N` instead of `--n-value` argument):
+**Bonus info 1**: the `--keep-pval --p PVAL` arguments are only needed to make the munged summary stats compatible with CELLECT-MAGMA. Since you might want to run both CELLECT-LDSC and CELLECT-MAGMA, we recommend you make it a habit to add the arguments.
+
+**Bonus info 2**: you will essentially get the same results if using `ldsc/munge_sumstats.py` (just using `--N` instead of `--n-value` argument, and you have no option `--keep-pval` that makes the output compatible with CELLECT-MAGMA):
 
 ```bash
 python ldsc/munge_sumstats.py \
 --sumstats example/GWAS_EA_excl23andMe.txt \
 --merge-alleles data/ldsc/w_hm3.snplist \
 --N 766345 \
---keep-pval \
 --p PVAL \
 --out example/EA3_Lee2018
 ```
