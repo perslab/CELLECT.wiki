@@ -42,6 +42,8 @@ Running the workflow should take 5-15 minutes depending on the available number 
 For each cell type, CELLECT-GENES outputs the set of genes that are both among the 1000 lowest MAGMA p-values and over the 90th percentile of cell type specific genes. These two cutoffs can be changed by editing the `N_GENES_MAGMA` and `PERCENTILE_CUTOFF_ESMU` parameters in the `config.yml` file.
 
 `Bonus info`: CELLECT-GENES uses the CELLECT-MAGMA workflow to generate gene-level p-values. If the MAGMA workflow has already been run, CELLECT-GENES will detect and use existing up-to-date outputs. 
+
+
 ** TODO: currently snakemake always runs the entire workflow from scratch
 
 
@@ -68,6 +70,8 @@ As an example, a single cell study of the airway epithelium uses CELLECT-LDSC or
 - `magma_gene_percentile`:
 - `esmu`:
 - `magma_gene_pval`: p-value for the positive association between trait heritability and cell-type annotation values. More formally, it is the p-value from a one-sided test that `beta > 0` 
+
+
 ** TODO @Timshel CONFIRM
 
 See [Input & Output](https://github.com/perslab/CELLECT/wiki/Input-&-Output) for a description for additional output files and [CELLECT MAGMA Docs](https://github.com/perslab/CELLECT/wiki/CELLECT-MAGMA-Docs) for technical notes on how gene-level P-values are generated.
