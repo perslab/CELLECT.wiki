@@ -15,6 +15,7 @@ This tutorial will take you through running CELLECT-GENES on two GWAS summary st
 1) download and munge GWAS summary stats (see CELLECT-LDSC Tutorial)
 2) conda activate <env_with_snakemake>
 3) snakemake --use-conda -j -s cellect-genes.snakefile --configfile config.yml
+4) see your results in effector_genes.csv
 ```
 
 #### 1. Preparation
@@ -22,7 +23,7 @@ Download and munge GWAS summary stats (see step 0 and 1 in [CELLECT-LDSC Tutoria
 
 The first time you run the workflow, snakemake will download and install local conda environments in `./.snakemake`. These environments ensure that all dependencies are correctly installed. CELLECT-GENES is unlikely to work without the `--use-conda` flag.
 
-#### 2. Run CELLECT-genes 
+#### 2. Run CELLECT-GENES 
 
 Run the following command:
 ```bash
