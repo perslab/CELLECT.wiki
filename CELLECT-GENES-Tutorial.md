@@ -42,7 +42,7 @@ Running the workflow should take 5-15 minutes depending on the available number 
 
 #### 3. Output
 
-For each cell type, CELLECT-GENES outputs the set of genes that are both among the 1000 lowest MAGMA p-values and over the 90th percentile of cell type specific genes. These two cutoffs can be changed by editing the `N_GENES_MAGMA` and `PERCENTILE_CUTOFF_ESMU` parameters in the `config.yml` file.
+For each cell type, CELLECT-GENES outputs the set of genes that are both among the 1000 lowest MAGMA p-values and over the 90th percentile of cell type specific genes. Note that these threshold values have been set heuristically, and may in future be determined using more sophisticated methods. The cutoffs can be changed by editing the `N_GENES_MAGMA` and `PERCENTILE_CUTOFF_ESMU` parameters in the `config.yml` file.
 
 In `./CELLECT-EXAMPLE/CELLECT-GENES/results/effector_genes.csv` you will see the following output:
 
@@ -54,19 +54,21 @@ In `./CELLECT-EXAMPLE/CELLECT-GENES/results/effector_genes.csv` you will see the
 | BMI_Yengo2018 | mousebrain-test | ABC        | ENSG00000173281 | PPP1R3B     | 97.65           | 99.33                 | 0.95 | 3.153099999999999e-27  |
 
 
-To pinpoint the genes driving the genetic signal in specific cell types, open the table in a spreadsheet editor and filter the `effector_genes.csv` table by `annotation`. Alternatively, to find the cell types in which a high-signal gene was highly specifically expressed, filter the table by the `gene_ensembl` or `gene_symbol` column. 
+To pinpoint the genes driving the genetic signal in specific cell types, open the table in a spreadsheet editor and filter the `effector_genes.csv` table by `annotation`. 
+
+Alternatively, in the case where you have found gene "Alpha" to be a top effector gene for cell type "ABC", you may want to check whether it is also highly specific to any other cell types. This can be done by looking up the gene in the `gene_ensembl` or `gene_symbol` column. 
 
 **`effector_genes.csv` columns**:
-- `gwas`: GWAS study ID (specified in the config file)
-- `specificity_id`: expression specificity dataset ID (specified in the config file)
-- `annotation`: annotation ID (cell type or tissue)
+- `gwas`: GWAS study ID (specified in the config file).
+- `specificity_id`: expression specificity dataset ID (specified in the config file).
+- `annotation`: annotation ID (cell type or tissue).
 - `gene_ensembl`: gene Ensembl id.
-- `gene_symbol`: gene symbol 
-- `esmu_percentile`: gene expression specificity percentile among genes specifically expressed (non-zero ESmu) in the `annotation` cell type.
+- `gene_symbol`: gene symbol.
+- `esmu_percentile`: gene expression specificity percentile among genes specifically expressed (non-zero ESmu) in the `annotation` cell type
 - `magma_gene_percentile`: gene p-value percentile for genetic enrichment with respect to `gwas` (does not depend on cell type).
 - `esmu`: gene expression specificity with respect to `annotation` cell type.
 - `magma_gene_pval`: p-value for the positive association between a trait and a gene (does not depend on cell type). (Put simply, MAGMA aggregates SNP-level statistics to gene-level statistics while accounting for linkage disequilibrium). For details on how the gene-level P-value is calculated see [CELLECT MAGMA Docs](https://github.com/perslab/CELLECT/wiki/CELLECT-MAGMA-Docs) as well as the [MAGMA website](https://ctg.cncr.nl/software/magma). 
 
 
-See [Input & Output](https://github.com/perslab/CELLECT/wiki/Input-&-Output) for a description for additional output files.
+See [Input & Output](https://github.com/perslab/CELLECT/wiki/Input-&-Output) for a description of all CELLECT output files.
 
