@@ -172,4 +172,4 @@ EA3_Lee2018,mousebrain-test,ABC,-7.091136899549197e-09,1.749536904646236e-09,0.9
 ```
 
 
-See [CELLECT LDSC Docs](https://github.com/perslab/CELLECT/wiki/CELLECT-LDSC-Docs) for a full description for the output files.
+See [Input & Output](https://github.com/perslab/CELLECT/wiki/Input-&-Output#output) for a full description of the output files.
