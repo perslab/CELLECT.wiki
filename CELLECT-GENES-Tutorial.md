@@ -59,7 +59,7 @@ To pinpoint the genes driving the genetic signal in specific cell types, open th
 **`effector_genes.csv` columns**:
 - `gwas`: GWAS study ID (specified in the config file)
 - `specificity_id`: expression specificity dataset ID (specified in the config file)
-- `annotation`: annotation ID (cell-type or tissue)
+- `annotation`: annotation ID (cell type or tissue)
 - `gene_ensembl`: gene Ensembl id.
 - `gene_symbol`: gene symbol 
 - `esmu_percentile`: gene expression specificity percentile among genes specifically expressed (non-zero ESmu) in the `annotation` cell type.
