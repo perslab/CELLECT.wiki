@@ -13,7 +13,7 @@ This tutorial will take you through running CELLECT-GENES on two GWAS summary st
 
 #### Tl;dr
 
-```bash
+```text
 1) download and munge GWAS summary stats (see CELLECT-LDSC Tutorial)
 2) conda activate <env_with_snakemake>
 3) snakemake --use-conda -j -s cellect-genes.snakefile --configfile config.yml
