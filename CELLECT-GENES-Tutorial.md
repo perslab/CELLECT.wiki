@@ -47,13 +47,13 @@ For each cell type, CELLECT-GENES outputs the set of genes that are both among t
 
 In `./CELLECT-EXAMPLE/CELLECT-GENES/results/effector_genes.csv` you will see the following output:
 
-```bash
+
 | gwas          | specificity_id  | annotation | gene_ensembl    | gene_symbol | esmu_percentile | magma_gene_percentile | esmu | magma_gene_pval        |
 |---------------|-----------------|------------|-----------------|-------------|-----------------|-----------------------|------|------------------------|
 | BMI_Yengo2018 | mousebrain-test | ABC        | ENSG00000163435 | ELF3        | 99.15           | 98.23                 | 0.98 | 9.6317e-17             |
 | BMI_Yengo2018 | mousebrain-test | ABC        | ENSG00000162366 | PDZK1IP1    | 98.72           | 98.38                 | 0.97 | 2.8349999999999995e-17 |
 | BMI_Yengo2018 | mousebrain-test | ABC        | ENSG00000173281 | PPP1R3B     | 97.65           | 99.33                 | 0.95 | 3.153099999999999e-27  |
-```
+
 
 To pinpoint the genes driving the genetic signal in specific cell types, open the table in a spreadsheet editor and filter the `effector_genes.csv` table by `annotation`. Alternatively, to find the cell types in which a high-signal gene was highly specifically expressed, filter the table by the `gene_ensembl` or `gene_symbol` column. 
 
