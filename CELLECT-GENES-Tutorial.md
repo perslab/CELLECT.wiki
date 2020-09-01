@@ -2,38 +2,42 @@ This tutorial will take you through running CELLECT-GENES on two GWAS summary st
 
 ### About CELLECT-GENES
 
-CELLECT-GENES is a workflow to identify genes 'driving' the prioritization of cell-types. These genes are found by intersecting the top specifically expressed genes with genes enriched for genetic signal.
+CELLECT-GENES is a workflow to identify genes 'driving' the prioritization of cell-types. These genes are found by intersecting the top specifically expressed genes with genes enriched for genetic signal. 
 
 ### Tl;dr
 
-**Preparation**: First you need to download and munge your GWAS. Do this by following steps 0 and 1 of the [CELLECT-LDSC Tutorial](https://github.com/perslab/CELLECT/wiki/CELLECT-LDSC-Tutorial#step-0-create-conda-environment-for-munging)
-
-**Run**:
 ```bash
-conda activate <env_with_snakemake>
-
-snakemake --use-conda -j -s cellect-genes.snakefile --configfile config.yml
+1) download and munge GWAS summary stats (see CELLECT-LDSC Tutorial)
+2) conda activate <env_with_snakemake>
+3) snakemake --use-conda -j -s cellect-genes.snakefile --configfile config.yml
 ```
 
 ### CELLECT-GENES
 
-Note that the remaining commands in the CELLECT-GENES workflow are also identical to those of CELLECT-MAGMA, except for substituting `cellect-genes.snakefile` for `cellect-magma.snakefile`. 
-
-Remember, running CELLECT-GENES requires having the snakemake library available (e.g. activate an environment with snakemake installed).
+#### 1. Preparation
+Download and munge GWAS summary stats (see step 0 and 1 in [CELLECT-LDSC Tutorial](https://github.com/perslab/CELLECT/wiki/CELLECT-LDSC-Tutorial#step-0-create-conda-environment-for-munging))
 
 The first time you run the workflow, snakemake will download and install local conda environments in `./.snakemake`. These environments ensure that all dependencies are correctly installed. CELLECT-GENES is unlikely to work without the `--use-conda` flag.
 
-The above command is configured to output results in `./CELLECT-EXAMPLE`. To change this open the `config.yml` file and edit the `BASE_OUTPUT_DIR` to specify the output directory.
+#### 2. Run CELLECT-genes 
 
-For each cell type, CELLECT-GENES outputs the set of genes that are both among the 1000 lowest MAGMA p-values and over the 90th percentile of cell type specific genes. These two cutoffs can be changed by editing the `N_GENES_MAGMA` and `PERCENTILE_CUTOFF_ESMU` parameters in the `config.yml` file.
+Run the following command:
+```bash
+snakemake --use-conda -j -s cellect-genes.snakefile --configfile config.yml
+```
 
-The config file is preconfigured to prioritize the two CELLEX specificity inputs for each of the two GWAS datasets we just downloaded. 
+The above command is configured to output results in `./CELLECT-EXAMPLE`. To change this open the `config.yml` file and edit the `BASE_OUTPUT_DIR` to specify the output directory. The config file is preconfigured to prioritize the two CELLEX specificity inputs for each of the two GWAS datasets you just downloaded. 
 
 Running the workflow should take 5-15 minutes depending on the available number of cores on your system. Here we run the workflow using all available cores on the computer (`-j`). If you wish to use only 4 cores, just pass the `-j 4` flag.
 
-CELLECT-GENES uses the MAGMA workflow to generate gene p-values. If the MAGMA workflow has already been run, CELLECT-GENES will detect and use existing up-to-date outputs.
+`Bonus info`: Running CELLECT-GENES requires having the snakemake available in your environment. So make sure you activate an environment with snakemake installed before running the command.
 
-### Output files
+#### 3. Output
+
+For each cell type, CELLECT-GENES outputs the set of genes that are both among the 1000 lowest MAGMA p-values and over the 90th percentile of cell type specific genes. These two cutoffs can be changed by editing the `N_GENES_MAGMA` and `PERCENTILE_CUTOFF_ESMU` parameters in the `config.yml` file.
+
+`Bonus info`: CELLECT-GENES uses the CELLECT-MAGMA workflow to generate gene-level p-values. If the MAGMA workflow has already been run, CELLECT-GENES will detect and use existing up-to-date outputs.
+
 
 In `./CELLECT-EXAMPLE/CELLECT-GENES/results/effector_genes.csv` you will see the following output:
 
@@ -44,6 +48,18 @@ BMI_Yengo2018,mousebrain-test,ABC,ENSG00000162366,PDZK1IP1,98.72,98.38,0.97,2.83
 BMI_Yengo2018,mousebrain-test,ABC,ENSG00000173281,PPP1R3B,97.65,99.33,0.95,3.153099999999999e-27
 ```
 
-**TODO: EXPLAIN HOW THE OUTPUT FILE CAN BE USED TO FIND RELEVANT GENES FOR A CELL-TYPE**
+**TODO @JON: EXPLAIN HOW THE OUTPUT FILE CAN BE USED TO FIND RELEVANT GENES FOR A CELL-TYPE**
 
-See [Input & Output](https://github.com/perslab/CELLECT/wiki/Input-&-Output) for a full description for the output files and [CELLECT MAGMA Docs](https://github.com/perslab/CELLECT/wiki/CELLECT-MAGMA-Docs) for technical notes.
+**TODO @JON: EXPLAIN Columns**
+
+**`effector_genes.csv` columns**:
+- `gwas`: GWAS study ID (specified in the config file)
+- `specificity_id`: expression specificity dataset ID (specified in the config file)
+- `annotation`: annotation ID (cell-type or tissue)
+- `beta`: regression effect size estimate for given annotation. This represents the change in per-SNP heritability due to the given cell type annotation, beyond what is explained by the set of all genes and baseline model
+- `beta_se`: standard error for the regression coefficient
+- `pvalue`: p-value for the positive association between trait heritability and cell-type annotation values. More formally, it is the p-value from a one-sided test that `beta > 0`
+
+
+See [Input & Output](https://github.com/perslab/CELLECT/wiki/Input-&-Output) for a description for additional output files and [CELLECT MAGMA Docs](https://github.com/perslab/CELLECT/wiki/CELLECT-MAGMA-Docs) for technical notes on how gene-level P-values are generated.
+
