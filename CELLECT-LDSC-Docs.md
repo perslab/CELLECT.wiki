@@ -43,5 +43,5 @@ Runtime examples:
 ## Citation
 If you use CELLECT-LDSC, please cite:
 - [Finucane (Nature Genetics, 2015): _Partitioning heritability by functional annotation using genome-wide association summary statistics_](https://www.nature.com/articles/ng.3404)
-- [Timshel (bioRxiv, 2020): _Mapping heritability of obesity by cell types_](https://www.biorxiv.org/content/10.1101/2020.01.27.920033v1)
+- [Timshel (eLife, 2020): _Genetic mapping of etiologic brain cell types for obesity_](https://elifesciences.org/articles/55851)
 
