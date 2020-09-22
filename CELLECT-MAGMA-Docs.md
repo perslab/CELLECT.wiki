@@ -41,4 +41,4 @@ Runtime examples:
 ## Citation
 If you use CELLECT-MAGMA, please cite:
 - [de Leeuw (PLoS Comput Biol, 2015): _MAGMA: Generalized gene-set analysis of GWAS data_](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1004219)
-- [Timshel (bioRxiv, 2020): _Mapping heritability of obesity by cell types_](https://www.biorxiv.org/content/10.1101/2020.01.27.920033v1)
+- [Timshel (eLife, 2020): _Genetic mapping of etiologic brain cell types for obesity_](https://elifesciences.org/articles/55851)
