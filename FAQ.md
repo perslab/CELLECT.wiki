@@ -23,4 +23,4 @@
 # Speed
 
 **Q**: CELLECT seems to be hanging at `Building DAG of jobs...`.  
-**A**: First solution is to update snakemake, as newer versions of snakemake are considerably faster. Building the workflow DAG can take a long time if you are analyzing many cell-type annotations (and/or GWAS). Building the DAG can be speed-up if disabling the heritability analysis mode (available in CELLECT-LDSC only). 
+**A**: First solution is to update snakemake, as newer versions of snakemake are considerably faster. Building the workflow DAG can take a long time if you are analyzing many cell-type annotations (and/or GWAS), so you may want to analyze fewer combinations of GWAS and cell-type annotations. Building the DAG can be speed-up if disabling the heritability analysis mode (available in CELLECT-LDSC only). 
