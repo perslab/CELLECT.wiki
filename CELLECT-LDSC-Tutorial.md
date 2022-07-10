@@ -119,7 +119,7 @@ eso.results["esmu"].to_csv("mousebrain-test.csv.gz")
 ```
 
 Here we have pre-generated two example CELLEX specificity files for you:
-[`example/mousebrain-test.csv.gz`](https://github.com/perslab/CELLECT/tree/master/example) and 
+[`example/mousebrain-test.csv`](https://github.com/perslab/CELLECT/tree/master/example) and 
 [`example/tabula_muris-test.csv`](https://github.com/perslab/CELLECT/tree/master/example) 
 containing two cell-types from the [Mousebrain](http://mousebrain.org) dataset and five cell-types from the [Tabula Muris](http://tabula-muris.ds.czbiohub.org) dataset.
 
